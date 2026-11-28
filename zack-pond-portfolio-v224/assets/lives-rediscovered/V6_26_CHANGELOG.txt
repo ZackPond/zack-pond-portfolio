@@ -1,0 +1,7 @@
+Lives Rediscovered V6.26 — Clean Map Overlay Integration
+
+- Replaced the Education background with a cleaned campus map that removes the baked-in compass, numbered plaques, and glowing route.
+- Lightened and slightly desaturated the overall map artwork.
+- Removed decorative overlay scenery from the Education section.
+- Made the education cards fully opaque and tuned the card anchor points so footsteps arrive from nearby walkways instead of crossing the card faces.
+- Reduced the footstep size and updated route waypoints to better follow the illustrated campus paths.

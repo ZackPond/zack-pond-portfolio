@@ -1,0 +1,19 @@
+V220 lossless asset optimization
+PNG IDAT recompression only; original filtered scanlines and non-IDAT chunks preserved. Pixel equality verified with Pillow. All other entries byte-identical. Four duplicate image pairs in embedded Lives Rediscovered retained to avoid breaking independent exhibit paths. GLB files unchanged. No browser benchmark performed.
+
+assets/home-art.png: 583,754 bytes saved
+assets/lives-rediscovered/BYUI.png: 1,085 bytes saved
+assets/lives-rediscovered/CCC.png: 792 bytes saved
+assets/lives-rediscovered/Strathcylde.png: 938 bytes saved
+assets/lives-rediscovered/assets/apg-member-logo.png: 13,162 bytes saved
+assets/lives-rediscovered/assets/block-103-parcel.png: 4,527 bytes saved
+assets/lives-rediscovered/assets/education-byui.png: 1,085 bytes saved
+assets/lives-rediscovered/assets/education-campus-storybook-approved-v639.png: 225,225 bytes saved
+assets/lives-rediscovered/assets/education-ccc.png: 792 bytes saved
+assets/lives-rediscovered/assets/education-strathcylde.png: 938 bytes saved
+assets/lives-rediscovered/assets/flagstaff-map.png: 64,053 bytes saved
+assets/lives-rediscovered/assets/gold-family-tree.png: 200 bytes saved
+assets/lives-rediscovered/assets/heritage-pen.png: 8,993 bytes saved
+assets/lives-rediscovered/assets/rqg-logo.png: 356 bytes saved
+assets/official-panda-crest-original.png: 645,261 bytes saved
+assets/zack-panda-avatar.png: 581,333 bytes saved

@@ -1,0 +1,6 @@
+Lives Rediscovered V6.20 — Campus-Researched Overhead Education Map
+- Replaced circular campus vignettes with a single continuous top-down campus-inspired cartography asset.
+- Distinct zones inspired by CCC Lone Tree, NAU Historic North Quad, BYU-Idaho central pathways and quads, and Strathclyde urban street grid.
+- Map is an artistic interpretation rather than exact navigational plans.
+- Preserved six school milestones, logos, walking shoe prints, 2.5 second pauses and hovering arrival effect.
+- No changes elsewhere in the site.

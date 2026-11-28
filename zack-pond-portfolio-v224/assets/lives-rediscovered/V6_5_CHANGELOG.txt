@@ -1,0 +1,1 @@
+V6.5: Increased the moving education footprints from 0.43 to 0.60 scale (about 40% larger) and slightly widened alternating step spacing. No other website behavior or styles modified.

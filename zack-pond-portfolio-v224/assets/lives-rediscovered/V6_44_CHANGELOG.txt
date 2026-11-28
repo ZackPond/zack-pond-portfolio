@@ -1,0 +1,1 @@
+V6.44 — Restore natural CCC–NAU step cadence; trigger every degree card as soon as a footprint physically touches its visible note (not merely the endpoint marker); pause 1.5 seconds on contact. Map, routes, card positions and portrait unchanged.

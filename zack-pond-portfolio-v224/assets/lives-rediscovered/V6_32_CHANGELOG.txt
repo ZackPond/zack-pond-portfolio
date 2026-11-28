@@ -1,0 +1,4 @@
+Lives Rediscovered V6.32 — Lighter Map and Slight Footstep Glow
+
+- Lightened the overall hand-drawn campus map again while preserving the parchment-and-brown-ink style.
+- Reduced the footstep effect to a very slight halo for readability without looking too stylized.

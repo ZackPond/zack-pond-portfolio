@@ -1,0 +1,6 @@
+Lives Rediscovered V6.21 — Continuous Campus Master Map
+
+- Rebuilt the About-page Education section background as a single tall parchment master map.
+- Drew campus-inspired overhead layouts for CCC Lone Tree, NAU Historic North Quad, BYU–Idaho central campus, and Strathclyde in Glasgow.
+- Removed the separate vignette imagery so the full background now carries the campus landscapes.
+- Enlarged and repositioned the milestone note cards around the campus drawings while preserving the footstep animation and hover highlight.

@@ -1,0 +1,5 @@
+Lives Rediscovered V6.31 — Footstep Readability Pass
+
+- Lightened the hand-inked campus map slightly while preserving the parchment-and-brown-ink aesthetic.
+- Increased footstep visibility with a subtle parchment-colored outline / glow.
+- Slightly enlarged the footsteps and widened their left-right offset for clearer readability against detailed architecture.

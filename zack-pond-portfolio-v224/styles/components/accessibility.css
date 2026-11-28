@@ -1,0 +1,15 @@
+/* V222: keyboard focus and reduced-motion navigation. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #AACCEC;
+  outline-offset: 3px;
+}
+.realm-mobile-menu[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .realm-masthead *, .crisp-nav *, .realm-mobile-menu * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

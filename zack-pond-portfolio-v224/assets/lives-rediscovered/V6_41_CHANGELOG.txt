@@ -1,0 +1,6 @@
+Lives Rediscovered V6.41 — User-guided card positions and path tuning
+
+- Moved the NAU card to overlap Ashurst Hall while keeping the Ashurst label visible.
+- Moved the BYU card between the BYU–Idaho Center and Ricks Gardens.
+- Moved the 2024 Strathclyde card around Livingstone Tower.
+- Retuned route anchors and waypoint paths to follow the visible walks and bridges more closely.

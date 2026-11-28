@@ -1,0 +1,6 @@
+Lives Rediscovered V6.9 — Education Logo Placement & Step Separation
+
+- Moved school logos below each education card.
+- Increased logo size for clearer visibility.
+- Increased distance between consecutive shoe impressions and between left/right feet.
+- Preserved ink-style fading during pauses, timeline layout, and all education content.

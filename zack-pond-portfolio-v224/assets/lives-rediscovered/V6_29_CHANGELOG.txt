@@ -1,0 +1,6 @@
+V6.29 — Continuous parchment-and-brown-ink campus map
+- Replaced monochrome map with new continuous hand-drawn sepia artwork.
+- Removed empty school-title zones by using an illustration with scenery throughout (no painted-over plaques).
+- Map artwork contains no campus title banners, waypoint plaques, compass, or glowing footstep path.
+- Preserved milestone cards, logos, route animation, other pages and features.
+- Maintained opaque high-contrast parchment milestone cards.

@@ -1,0 +1,1 @@
+V6.40: landmark-safe experience card positions and revised footstep waypoints around visible campus walkways. Original V6.39 map artwork and all other site assets unchanged.

@@ -1,0 +1,1 @@
+V6.34: Installed the newly illustrated lower-detail map with sparser trees and campus building labels, removed its compass at upper left, and retained dark animated footsteps and the six original education cards. No changes to other pages.

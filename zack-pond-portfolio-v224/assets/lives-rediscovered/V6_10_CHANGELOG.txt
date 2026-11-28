@@ -1,0 +1,1 @@
+V6.10: Restore V6.8 in-card school logos and compact education layout; preserve V6.9 widened stride spacing and animation. All other pages unchanged.

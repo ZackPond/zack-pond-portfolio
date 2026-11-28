@@ -1,0 +1,1 @@
+V6.12: Reverted mission banner spacing and original gradient after V6.11 regression. Preserved centered mission copy, removal of tree, twinkling stars, centered matching services CTA. No other page changes.

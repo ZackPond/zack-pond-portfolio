@@ -1,0 +1,4 @@
+V6.38 - Mountain Storybook Education Map
+- Replaced the Education map background artwork with the new portrait-format storybook campus map, featuring mountains in the upper-left.
+- Retained the six original Education milestone cards, logos, animations, and rectangular About portrait from V6.37.
+- Note: Artwork is an artistic interpretation and the animated footprint waypoints have not been visually confirmed against the revised roads.

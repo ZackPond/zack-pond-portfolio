@@ -1,0 +1,6 @@
+Lives Rediscovered V6.22 — Seamless Super-Campus Education Map
+
+- Rebuilt the About-page Education background so CCC, NAU, BYU–Idaho, and Strathclyde read as one giant campus.
+- Blended the campus districts sequentially in that order, with transitions designed to feel seamless rather than segmented.
+- Replaced the more separated campus regions with one continuous campus estate and updated stop placements to sit around the new layout.
+- Preserved the animated footsteps and destination hover effect.

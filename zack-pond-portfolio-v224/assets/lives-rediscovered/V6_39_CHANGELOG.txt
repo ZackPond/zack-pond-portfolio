@@ -1,0 +1,3 @@
+Lives Rediscovered V6.39 - Approved Storybook Campus Map
+- Replaced the About Education map background with the exact approved preview featuring mountains in the upper right, sparse storybook scenery and hand-lettered building labels.
+- Preserved degree cards, map footstep animation, other pages, and rectangular About portrait from V6.38.

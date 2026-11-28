@@ -1,0 +1,32 @@
+
+/* V153 — Single DeO exhibit with three original website pages. */
+.deo-page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-spacing-9px);
+  margin: 0 0 12px;
+  justify-content: center;
+}
+.deo-page-button,.deo-detail-links a {
+  border: 1px solid rgb(var(--theme-primary-accent-rgb) / 0.5800);
+  border-radius: var(--ui-radius-7px);
+  background: rgb(var(--theme-panel-background-rgb) / 0.9200);
+  color: var(--theme-primary-text);
+  padding: 9px 17px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .12s,border-color .12s;
+}
+.deo-page-button:hover,.deo-page-button:focus-visible,.deo-page-button[aria-pressed="true"],.deo-detail-links a:hover {
+  background: rgb(var(--theme-surface-bright-rgb) / 0.9000);
+  border-color: var(--theme-metallic-highlight);
+}
+.deo-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-spacing-9px);
+  margin: 18px 0;
+}
+.deo-detail-links a {
+  text-decoration: none;
+}

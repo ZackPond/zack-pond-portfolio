@@ -1,0 +1,13 @@
+Lives Rediscovered V6.1 — Education Timeline
+
+Based on V6.0 Security Hardened.
+Only three existing website files changed: about.html, css/style.css, js/script.js.
+
+Education entries: original six full descriptions and institutions, ordered chronologically.
+Visual: parchment-toned alternating cards and dotted copper route.
+Motion: walking footstep impressions with 2.5-second milestone pauses.
+Mobile: one-column alternating-route adaptation.
+Accessibility: honors prefers-reduced-motion, cards visible without JS.
+Existing stars, navigation, cart, contact and other pages retained unchanged.
+
+Reminder: Source verification is not an antivirus certification. If security software flags this package, do not bypass the warning.

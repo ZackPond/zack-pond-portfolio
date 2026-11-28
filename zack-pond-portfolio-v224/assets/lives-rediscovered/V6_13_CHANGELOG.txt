@@ -1,0 +1,1 @@
+V6.13 — Homepage mission banner centered across full width; 30% more animated stars on homepage banner only. Original palette, banner height and spacing retained. Corrected sentence spacing.

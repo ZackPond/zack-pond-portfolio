@@ -1,0 +1,1 @@
+V6.15 — Mirrored the left mining header fade to restore the fade toward the center of the page. No other changes.

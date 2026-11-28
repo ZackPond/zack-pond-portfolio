@@ -1,0 +1,7 @@
+Lives Rediscovered V6.6 — larger shoe-sole footprints, clear Education background
+
+- Changed animated impressions to larger outsole-shaped shoe prints with tread grooves.
+- Increased stride distance and lateral foot spacing.
+- Removed Education section parchment backdrop, outer border and shadow to blend with About page.
+- Preserved six education entries, card layout, wandering route, fading trail and 2.5-second pauses.
+- Kept all other page files unchanged.

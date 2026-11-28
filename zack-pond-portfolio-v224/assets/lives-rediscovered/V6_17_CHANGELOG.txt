@@ -1,0 +1,1 @@
+V6.17: Full illustrated education map, spaced destinations, animated raised focus on current milestone, 2.5-second arrival pause; all six descriptions and other pages retained.

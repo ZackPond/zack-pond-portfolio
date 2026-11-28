@@ -1,0 +1,5 @@
+Lives Rediscovered V6.28 — Monochrome Map and Clearer Cards
+
+- Converted the Education map toward a colorless / monochrome parchment-ink presentation.
+- Removed the large school-title banner areas from the background map so the cards can occupy those zones cleanly.
+- Brightened and clarified the education cards for stronger readability.

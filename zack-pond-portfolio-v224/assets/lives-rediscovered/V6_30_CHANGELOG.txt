@@ -1,0 +1,8 @@
+V6.30 — Marauder's Map-inspired Ink and Parchment
+
+- Replaced Education map scenery with a brand-new continuous architectural ink illustration on aged parchment.
+- Retained handwritten building-name labels, including Walkup Skydome, Old Main, BYU-Idaho Center, McKay Library, Ricks Gardens, Barony Hall and others.
+- Removed permanent school-name banners, milestone cards, footprints and compass from the background art.
+- Preserved all six website-based milestone cards, school logo assets, and separate footprint animation.
+- Strengthened the opaque parchment card background for readability.
+- All other website pages are carried forward from V6.29.

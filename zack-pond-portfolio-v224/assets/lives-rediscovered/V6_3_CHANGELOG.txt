@@ -1,0 +1,5 @@
+Lives Rediscovered V6.3
+- Education entries repositioned as wide horizontal cards in a three-row serpentine layout.
+- Route uses full site content width; footprint scale reduced by 46%.
+- Older footprints fade rather than accumulating; 2.5 second pause at each event.
+- Original degree descriptions, rest of site and twinkling stars preserved.

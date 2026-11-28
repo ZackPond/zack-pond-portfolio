@@ -1,0 +1,5 @@
+Lives Rediscovered V6.35 — Fuller Peripheral Scenery
+- Replaced the education map image with the updated hand-drawn campus artwork.
+- Increased trees, hatching, mountain detail and rock texture around map edges while keeping roads and central university zones relatively open.
+- Preserved degree cards, building landmark labels, and dark animated footprints from V6.34.
+- No changes to other pages.

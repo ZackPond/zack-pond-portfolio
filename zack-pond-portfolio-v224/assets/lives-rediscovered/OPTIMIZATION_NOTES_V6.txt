@@ -1,0 +1,20 @@
+Lives Rediscovered V6.0 technical optimization
+
+Baseline: V5.9
+
+- Converted heavy PNG image assets to high-quality WebP where substantially smaller, and updated local references. Original files are omitted from this optimized distribution.
+- Added native lazy-loading/async decoding hints for interior page images (browser-native behavior).
+- Preserved all contact and cart markup/behavior and the celestial animation logic.
+- CSS duplicate-declaration consolidation: 0 conservative same-rule exact duplicates removed; broad cascade restructuring deferred to visual regression testing.
+- Email transport and checkout remain intentionally unconfigured pending client decisions.
+
+Image conversions:
+  chrystal-portrait.png => chrystal-portrait.webp: 3,183,943 -> 371,426 bytes (88.3% reduction), references 1
+  arizona-timber-mine.png => arizona-timber-mine.webp: 5,305,343 -> 1,045,952 bytes (80.3% reduction), references 1
+  arizona-miner.png => arizona-miner.webp: 546,807 -> 48,804 bytes (91.1% reduction), references 1
+  family-hamburg-ship.png => family-hamburg-ship.webp: 3,102,562 -> 722,932 bytes (76.7% reduction), references 1
+  heritage-collage.png => heritage-collage.webp: 694,935 -> 107,660 bytes (84.5% reduction), references 7
+  1907-pension-letter.png => 1907-pension-letter.webp: 2,770,830 -> 343,138 bytes (87.6% reduction), references 1
+  family-history-reference.png => family-history-reference.webp: 2,749,099 -> 342,918 bytes (87.5% reduction), references 1
+  tappan-house.png => tappan-house.webp: 382,808 -> 65,458 bytes (82.9% reduction), references 1
+  lives-rediscovered-footer-logo.png => lives-rediscovered-footer-logo.webp: 2,169,103 -> 91,764 bytes (95.8% reduction), references 9

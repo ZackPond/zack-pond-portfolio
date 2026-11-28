@@ -1,0 +1,6 @@
+Lives Rediscovered V6.19 — Top-Down Marauder's Map Feel
+
+- Shifted the About-page Education section toward a more top-down cartographic map style.
+- Added a new overhead parchment map background with paths, campus blocks, and place labels.
+- Reduced and embedded the campus images as faded circular landmark medallions on the map background.
+- Preserved the destination hover highlight and animated footsteps.

@@ -1,0 +1,5 @@
+V6.11 — Homepage refinement
+- Matched and centered Research Services consultation button to hero CTA.
+- Removed tree from mission banner and centered its message.
+- Reused working twinkling-star system on mission banner.
+- No alterations to other pages or education timeline.

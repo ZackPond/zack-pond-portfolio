@@ -1,0 +1,5 @@
+Lives Rediscovered V6.36 — Storybook Parchment Map
+
+- Replaced the Education section background with the approved lighter storybook-style campus map.
+- Preserved the six education cards, school logos, and walking animation on top of the new artwork.
+- Kept the warm parchment and minimal-color look with labeled university landmarks.

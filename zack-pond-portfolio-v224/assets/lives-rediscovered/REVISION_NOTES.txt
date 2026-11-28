@@ -1,0 +1,6 @@
+Lives Rediscovered — V4 Revision 2
+
+Restored exactly from V3: House & Property Histories page content and pictograms; homepage testimonial placeholder; Contact and Cart layout and original form/cart workflow.
+Preserved from V4: other design, CTA, SEO and page heading refinements, consistent Paleography naming, and Escape menu handling.
+All interior blue navy bands are now unornamented (solid blue). The banner ornament is deliberately undecided.
+The contact form still has no backend delivery, and checkout still links to the contact page.

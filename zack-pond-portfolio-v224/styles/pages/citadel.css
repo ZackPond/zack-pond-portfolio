@@ -1,0 +1,2424 @@
+
+/* V96 Citadel War Room: spatial station selector and central command briefing */
+.citadel-warroom {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 25px clamp(10px,3vw,46px) 65px;
+  color: var(--theme-primary-text);
+}
+.citadel-warroom-intro {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+.citadel-warroom-intro h1 {
+  font-family: var(--ui-font-family-serif);
+  letter-spacing: .045em;
+  font-size: clamp(2.6rem,5vw,5rem);
+  line-height: 1.1;
+  margin: .25em 0;
+  color: var(--theme-primary-text);
+  text-shadow: 0 0 32px rgb(var(--theme-accent-muted-rgb) / 0.5333);
+}
+.citadel-warroom-intro p {
+  color: var(--theme-primary-accent);
+  font-size: 1.08rem;
+}
+.citadel-warroom-inner {
+  padding: clamp(12px,2vw,28px);
+  border: 1px solid var(--theme-accent-muted);
+  background: radial-gradient(ellipse at 50% 5%,var(--theme-surface-bright) 0,var(--theme-panel-background) 36%,var(--theme-primary-background) 95%);
+  box-shadow: inset 0 0 70px var(--theme-deep-shadow),0 25px 65px rgb(var(--theme-shadow-rgb) / 0.5333);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.citadel-warroom-inner:before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(90deg,transparent 0 138px,rgb(var(--theme-hover-highlight-rgb) / 0.0314) 139px 140px),linear-gradient(90deg,rgb(var(--theme-accent-muted-rgb) / 0.1333),transparent 18%,transparent 82%,rgb(var(--theme-accent-muted-rgb) / 0.1333));
+}
+.citadel-station-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(8px,1.8vw,20px);
+  position: relative;
+  z-index: 1;
+  margin-bottom: 27px;
+}
+.citadel-station {
+  min-width: 0;
+  min-height: 130px;
+  padding: 12px 8px;
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: 14px 14px 6px 6px;
+  cursor: pointer;
+  color: var(--theme-primary-text);
+  background: linear-gradient(145deg,var(--theme-secondary-surface),var(--theme-primary-background) 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-spacing-5px);
+  box-shadow: inset 0 1px rgb(var(--theme-metallic-highlight-rgb) / 0.1333),0 6px 18px rgb(var(--theme-shadow-rgb) / 0.4667);
+  transition: transform .2s,border-color .2s,box-shadow .2s;
+}
+.citadel-station:hover,.citadel-station:focus-visible {
+  border-color: var(--theme-metallic-highlight);
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgb(var(--theme-primary-accent-rgb) / 0.3333),inset 0 1px rgb(var(--theme-metallic-highlight-rgb) / 0.3333);
+}
+.citadel-station.is-active {
+  border: 2px solid var(--theme-metallic-highlight);
+  background: linear-gradient(145deg,var(--theme-surface-bright),var(--theme-panel-background) 78%);
+  box-shadow: 0 0 28px rgb(var(--theme-primary-accent-rgb) / 0.4000),inset 0 0 26px rgb(var(--theme-primary-accent-rgb) / 0.0941);
+}
+.citadel-station-sigil {
+  font-size: 2rem;
+  line-height: var(--ui-line-height-1);
+  color: var(--theme-primary-text);
+  text-shadow: 0 0 10px var(--theme-primary-accent);
+}
+.citadel-station-name {
+  font: 700 clamp(.84rem,1.5vw,1.15rem) Georgia,serif;
+  letter-spacing: .025em;
+}
+.citadel-station small {
+  font-size: .72rem;
+  color: var(--theme-primary-accent);
+  text-align: center;
+}
+.citadel-command-stage {
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--theme-accent-muted);
+  border-radius: 16px;
+  padding: clamp(16px,3vw,35px);
+  background: linear-gradient(140deg,rgb(var(--theme-primary-background-rgb) / 0.9294),rgb(var(--theme-panel-background-rgb) / 0.9608));
+  box-shadow: 0 0 0 7px rgb(var(--theme-deep-shadow-rgb) / 0.6000),inset 0 0 45px rgb(var(--theme-accent-muted-rgb) / 0.0824);
+  min-height: 530px;
+}
+.citadel-briefing-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-spacing-10px);
+  text-transform: uppercase;
+  color: var(--theme-primary-accent);
+  font-size: var(--ui-font-size-0-78rem);
+  letter-spacing: var(--ui-letter-spacing-0-13em);
+}
+.citadel-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--theme-primary-accent);
+  box-shadow: 0 0 10px var(--theme-primary-accent);
+}
+.citadel-command-stage h2 {
+  font: 700 clamp(1.8rem,3.3vw,3rem) Georgia,serif;
+  margin: 15px 0 12px;
+  color: var(--theme-primary-text);
+}
+.citadel-lead {
+  max-width: 850px;
+  color: var(--theme-primary-text);
+  font-size: 1.07rem;
+  line-height: 1.65;
+}
+.citadel-console-graphic {
+  height: clamp(180px,24vw,270px);
+  margin: 24px 0;
+  border: 1px solid var(--theme-antique-silver);
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center,rgb(var(--theme-surface-raised-rgb) / 0.6667),var(--theme-primary-background) 65%),repeating-linear-gradient(0deg,rgb(var(--theme-primary-accent-rgb) / 0.0471) 0 1px,transparent 1px 27px);
+}
+.citadel-console-graphic:before,.citadel-console-graphic:after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgb(var(--theme-metallic-highlight-rgb) / 0.2000);
+  clip-path: polygon(0 0,20% 0,20% 100%,0 100%);
+}
+.citadel-console-graphic:after {
+  transform: rotate(180deg);
+}
+.citadel-console-glyph {
+  font-size: clamp(5rem,11vw,9rem);
+  line-height: var(--ui-line-height-1);
+  color: rgb(var(--theme-primary-accent-rgb) / 0.4000);
+  text-shadow: 0 0 48px var(--theme-accent-muted);
+}
+.citadel-console-label {
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  letter-spacing: var(--ui-letter-spacing-0-18em);
+  color: var(--theme-primary-accent);
+  font-size: .73rem;
+}
+.citadel-console-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+.citadel-console-lines span {
+  width: 1px;
+  background: rgb(var(--theme-primary-accent-rgb) / 0.0588);
+}
+.citadel-briefing-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.citadel-briefing-columns h3 {
+  color: var(--theme-primary-text);
+  letter-spacing: .05em;
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+}
+.citadel-briefing-columns p,.citadel-briefing-columns li {
+  color: var(--theme-primary-accent);
+  line-height: 1.58;
+}
+.citadel-briefing-columns ul {
+  padding-left: 19px;
+}
+.citadel-briefing-columns li {
+  margin-bottom: 8px;
+}
+.citadel-project-status {
+  color: var(--theme-primary-accent);
+  border-top: 1px solid rgb(var(--theme-accent-muted-rgb) / 0.2588);
+  padding-top: 15px;
+  margin-top: 18px;
+  font-size: var(--ui-font-size-0-85rem);
+}
+@media(max-width:700px) {
+  .citadel-station-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .citadel-station {
+    min-height: 115px;
+  }
+  .citadel-briefing-columns {
+    grid-template-columns: 1fr;
+    gap: var(--ui-spacing-12px);
+  }
+  .citadel-warroom {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .citadel-command-stage {
+    min-height: 0;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-station {
+    transition: none;
+  }
+}
+/* V97: interactive map-based Citadel War Room */
+.citadel-maproom {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-inline: clamp(8px,1.5vw,20px);
+}
+.citadel-maproom .citadel-warroom-intro {
+  margin-bottom: 22px;
+}
+.citadel-map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--theme-accent-muted);
+  border-radius: 19px;
+  background: var(--theme-primary-background);
+  box-shadow: 0 18px 52px rgb(var(--theme-shadow-rgb) / 0.6000),0 0 0 5px rgb(var(--theme-primary-accent-rgb) / 0.0745);
+  margin: 0 0 24px;
+}
+.citadel-map-board {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+.citadel-map-board>img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.citadel-map-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.citadel-map-pin {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  transform: translate(-50%,-50%);
+  width: clamp(35px,4vw,63px);
+  height: clamp(35px,4vw,63px);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle,rgb(var(--theme-secondary-surface-rgb) / 0.8118) 0%,rgb(var(--theme-primary-background-rgb) / 0.9216) 70%);
+  border: 2px solid var(--theme-primary-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(var(--theme-deep-shadow-rgb) / 0.6196),0 0 19px var(--theme-accent-muted), inset 0 0 14px rgb(var(--theme-primary-accent-rgb) / 0.4000);
+  color: var(--theme-primary-text);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .22s,box-shadow .22s,border-color .22s;
+  line-height: var(--ui-line-height-1);
+}
+.citadel-map-pin:hover,.citadel-map-pin:focus-visible {
+  transform: translate(-50%,-50%) scale(1.17);
+  box-shadow: 0 0 0 5px rgb(var(--theme-steel-dark-rgb) / 0.7412),0 0 31px var(--theme-metallic-highlight);
+  z-index: 2;
+}
+.citadel-map-pin.is-active {
+  border-color: var(--theme-metallic-highlight);
+  box-shadow: 0 0 0 5px rgb(var(--theme-steel-dark-rgb) / 0.8510),0 0 26px 9px rgb(var(--theme-accent-muted-rgb) / 0.7020);
+  z-index: 1;
+}
+.citadel-pin-core {
+  font-size: clamp(1rem,2.2vw,2rem);
+  text-shadow: 0 0 8px var(--theme-primary-accent);
+}
+.citadel-pin-tooltip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  border-radius: var(--ui-radius-7px);
+  border: 1px solid var(--theme-primary-accent);
+  background: rgb(var(--theme-panel-background-rgb) / 0.9608);
+  color: var(--theme-primary-text);
+  font: 600 clamp(.65rem,.85vw,.82rem) Georgia,serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s;
+  pointer-events: none;
+}
+.citadel-map-pin:hover .citadel-pin-tooltip,.citadel-map-pin:focus-visible .citadel-pin-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+.citadel-map-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-spacing-12px);
+  padding: 13px 20px;
+  background: linear-gradient(90deg,var(--theme-primary-background),var(--theme-secondary-surface),var(--theme-primary-background));
+  border-top: 1px solid var(--theme-accent-muted);
+  color: var(--theme-primary-text);
+  font: .78rem Georgia,serif;
+  letter-spacing: var(--ui-letter-spacing-0-08em);
+  line-height: 1.3;
+}
+.citadel-maproom .citadel-command-stage {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 0;
+}
+.citadel-maproom .citadel-briefing-columns {
+  margin-top: 27px;
+}
+@media(max-width:650px) {
+  .citadel-map-caption {
+    font-size: .65rem;
+    padding: 10px;
+  }
+  .citadel-map-pin {
+    width: 32px;
+    height: 32px;
+  }
+  .citadel-pin-core {
+    font-size: var(--ui-font-size-1rem);
+  }
+  .citadel-pin-tooltip {
+    white-space: normal;
+    min-width: 98px;
+    text-align: center;
+  }
+  .citadel-maproom .citadel-command-stage {
+    padding: 16px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-map-pin {
+    transition: none;
+  }
+}
+/* V98: architectural war table, built with live HTML/SVG rather than background illustration */
+.citadel-map-frame-constructed {
+  background: transparent;
+  border: 0;
+  box-shadow: var(--ui-shadow-none);
+  overflow: visible;
+  padding: 2px 3px 12px;
+}
+.citadel-physical-table {
+  width: 100%;
+  padding: clamp(10px,1.7vw,25px);
+  border: 3px solid var(--theme-metallic-highlight);
+  border-radius: 35px 35px 20px 20px;
+  background: linear-gradient(125deg,var(--theme-highlight-white) 0%,var(--theme-antique-silver) 7%,var(--theme-panel-background) 17%,var(--theme-primary-background) 50%,var(--theme-antique-silver) 88%,var(--theme-highlight-white) 100%);
+  box-shadow: 0 18px 0 var(--theme-steel-dark),0 26px 0 var(--theme-deep-shadow),0 48px 48px rgb(var(--theme-shadow-rgb) / 0.7333),inset 0 0 0 5px var(--theme-steel-dark),inset 0 0 0 8px var(--theme-accent-muted);
+  position: relative;
+}
+.citadel-table-lip {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -9px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,transparent,var(--theme-hover-highlight),transparent);
+  box-shadow: 0 0 24px rgb(var(--theme-primary-accent-rgb) / 0.5020);
+}
+.citadel-table-map {
+  position: relative;
+  aspect-ratio: 1200/660;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--theme-accent-muted);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 49% 47%,var(--theme-surface-raised) 0%,var(--theme-panel-background) 47%,var(--theme-primary-background) 92%);
+  box-shadow: inset 0 0 65px rgb(var(--theme-shadow-rgb) / 0.8000),0 0 0 3px var(--theme-deep-shadow),0 0 25px rgb(var(--theme-accent-muted-rgb) / 0.2039);
+}
+.citadel-war-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.citadel-table-edge {
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-spacing-20px);
+  color: var(--theme-primary-text);
+  letter-spacing: .22em;
+  font: .69rem Georgia,serif;
+  text-align: center;
+  text-shadow: 0 1px 1px var(--theme-shadow),0 0 12px rgb(var(--theme-accent-muted-rgb) / 0.3333);
+}
+.citadel-table-stud {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--theme-metallic-highlight);
+  background: radial-gradient(circle at 35% 25%,var(--theme-highlight-white),var(--theme-accent-muted) 62%,var(--theme-secondary-surface));
+  box-shadow: 0 2px 4px rgb(var(--theme-shadow-rgb) / 0.6000);
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  background: transparent;
+  border: 0;
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgb(var(--theme-accent-muted-rgb) / 0.4667);
+}
+.citadel-landmark {
+  width: clamp(82px,14vw,180px);
+  height: clamp(77px,12vw,158px);
+  border: 0;
+  border-radius: var(--ui-radius-0);
+  background: none;
+  box-shadow: var(--ui-shadow-none)!important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 2px;
+  padding: 0;
+  filter: drop-shadow(0 9px 6px rgb(var(--theme-shadow-rgb) / 0.6000));
+  transform: translate(-50%,-55%);
+  z-index: 1;
+}
+.citadel-landmark:hover,.citadel-landmark:focus-visible {
+  transform: translate(-50%,-55%) scale(1.08);
+  z-index: 9;
+}
+.citadel-landmark.is-active {
+  z-index: 3;
+}
+.citadel-landmark-building {
+  height: 66%;
+  width: 68%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  filter: drop-shadow(0 0 4px rgb(var(--theme-primary-accent-rgb) / 0.3333));
+}
+.citadel-landmark-spire {
+  height: 30%;
+  width: 20%;
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+  background: linear-gradient(90deg,var(--theme-secondary-surface),var(--theme-highlight-white),var(--theme-antique-silver));
+  box-shadow: 0 0 18px var(--theme-primary-accent);
+}
+.citadel-landmark-body {
+  display: grid;
+  place-items: center;
+  width: 82%;
+  height: 57%;
+  border: 2px solid var(--theme-primary-silver);
+  border-radius: 7px 7px 2px 2px;
+  background: linear-gradient(100deg,var(--theme-panel-background),var(--theme-surface-bright) 30%,var(--theme-panel-background) 65%,var(--theme-primary-background));
+  color: var(--theme-primary-text);
+  font-size: clamp(21px,3vw,38px);
+  text-shadow: 0 0 12px var(--theme-primary-accent);
+  box-shadow: inset 0 0 15px rgb(var(--theme-shadow-rgb) / 0.6000),0 0 0 3px var(--theme-deep-shadow);
+}
+.citadel-landmark-base {
+  height: 10%;
+  width: 110%;
+  background: linear-gradient(var(--theme-hover-highlight),var(--theme-antique-silver),var(--theme-panel-background));
+  clip-path: polygon(12% 0,88% 0,100% 100%,0 100%);
+}
+.citadel-landmark-name {
+  font: 600 clamp(9px,1.2vw,14px)/1.14 Georgia,serif;
+  max-width: 100%;
+  color: var(--theme-primary-text);
+  background: rgb(var(--theme-primary-background-rgb) / 0.8627);
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: var(--ui-radius-4px);
+  padding: 4px 5px;
+  text-shadow: 0 1px 2px var(--theme-shadow);
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 5px 9px rgb(var(--theme-shadow-rgb) / 0.6000);
+  letter-spacing: 0;
+}
+.citadel-landmark.is-active .citadel-landmark-name {
+  border-color: var(--theme-metallic-highlight);
+  color: var(--theme-primary-text);
+  box-shadow: 0 0 0 2px rgb(var(--theme-primary-accent-rgb) / 0.4392),0 0 23px rgb(var(--theme-accent-muted-rgb) / 0.7412);
+}
+.citadel-landmark.is-active .citadel-landmark-building {
+  filter: drop-shadow(0 0 13px var(--theme-accent-muted));
+}
+.citadel-landmark-game-studio .citadel-landmark-body {
+  border-radius: 2px 2px 15px 15px;
+}
+.citadel-landmark-dnd .citadel-landmark-body {
+  clip-path: polygon(50% 0,100% 24%,100% 100%,0 100%,0 24%);
+}
+.citadel-landmark-shorts .citadel-landmark-body,.citadel-landmark-faceless .citadel-landmark-body {
+  border-radius: 15px 15px 3px 3px;
+}
+.citadel-landmark-deckbox .citadel-landmark-spire {
+  height: 20%;
+}
+@media(max-width:690px) {
+  .citadel-physical-table {
+    padding: 8px;
+    border-radius: 16px;
+  }
+  .citadel-table-map {
+    aspect-ratio: 1.12;
+    border-radius: var(--ui-radius-9px);
+  }
+  .citadel-table-edge {
+    height: 26px;
+    font-size: .42rem;
+  }
+  .citadel-landmark {
+    width: 27%;
+    height: 23%;
+    gap: 1px;
+  }
+  .citadel-landmark-body {
+    font-size: 20px;
+  }
+  .citadel-landmark-name {
+    font-size: var(--ui-font-size-9px);
+    padding: 2px 3px;
+  }
+  .citadel-table-lip {
+    display: none;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-landmark {
+    transition: none;
+  }
+}
+/* V99 - perspective war table: navigate by walking around the table */
+.citadel-map-frame-constructed {
+  perspective: 1550px;
+  perspective-origin: 50% 37%;
+  isolation: isolate;
+  padding: 15px 14px 26px;
+  overflow: visible;
+  background: radial-gradient(ellipse at 50% 33%,var(--theme-surface-raised) 0%,var(--theme-primary-background) 63%,transparent 80%);
+}
+.citadel-physical-table {
+  width: min(94%,1080px);
+  margin: 15px auto 110px;
+  transform: rotateX(53deg);
+  transform-style: preserve-3d;
+  aspect-ratio: 1.6;
+  max-height: none;
+  border-radius: 50%;
+  padding: 20px 24px 46px;
+  box-shadow: 0 24px 0 var(--theme-secondary-surface),0 38px 0 var(--theme-steel-dark),0 53px 0 var(--theme-deep-shadow),0 87px 55px rgb(var(--theme-shadow-rgb) / 0.9333),inset 0 0 0 9px var(--theme-antique-silver),inset 0 0 0 15px var(--theme-steel-dark);
+  background: conic-gradient(from 15deg,var(--theme-primary-text),var(--theme-surface-bright),var(--theme-primary-text),var(--theme-antique-silver),var(--theme-metallic-highlight),var(--theme-surface-bright),var(--theme-primary-text));
+  transition: none;
+}
+.citadel-table-lip {
+  top: 0;
+  left: 16%;
+  right: 16%;
+  pointer-events: none;
+}
+.citadel-table-map {
+  aspect-ratio: unset;
+  height: 100%;
+  border-radius: 50%;
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--table-rotation,0deg));
+  transition: transform 900ms cubic-bezier(.22,.8,.25,1);
+  border: 9px solid var(--theme-steel-dark);
+  box-shadow: inset 0 0 90px rgb(var(--theme-shadow-rgb) / 0.8000),0 0 0 3px var(--theme-metallic-highlight),0 0 0 14px var(--theme-antique-silver);
+  background: radial-gradient(circle at 50% 45%,var(--theme-surface-bright),var(--theme-panel-background) 67%,var(--theme-primary-background));
+}
+.citadel-war-map-svg {
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: .86;
+}
+.citadel-map-markers {
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.citadel-landmark {
+  transform: translate(-50%,-55%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-53deg);
+  transform-origin: 50% 85%;
+  width: clamp(90px,12vw,160px);
+  height: clamp(100px,12vw,150px);
+  transition: filter .3s;
+  z-index: 2;
+}
+.citadel-landmark:hover,.citadel-landmark:focus-visible {
+  transform: translate(-50%,-55%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-53deg) scale(1.1);
+}
+.citadel-landmark.is-active {
+  filter: drop-shadow(0 0 16px var(--theme-hover-highlight));
+  z-index: 5;
+}
+.citadel-landmark-building {
+  height: 70%;
+  filter: drop-shadow(0 12px 7px rgb(var(--theme-shadow-rgb) / 0.8000));
+}
+.citadel-landmark-spire {
+  height: 39%;
+}
+.citadel-landmark-body {
+  height: 50%;
+  font-size: clamp(24px,2.5vw,38px);
+}
+.citadel-landmark-name {
+  min-width: 115px;
+  box-shadow: 0 5px 12px rgb(var(--theme-shadow-rgb) / 0.8000);
+}
+.citadel-table-edge {
+  position: absolute;
+  bottom: -30px;
+  left: 18%;
+  right: 18%;
+  height: 45px;
+  background: linear-gradient(180deg,var(--theme-primary-silver),var(--theme-steel-dark) 38%,var(--theme-primary-background));
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: 5px 5px 40% 40%;
+  transform: translateZ(-8px);
+  box-shadow: 0 10px 28px rgb(var(--theme-shadow-rgb) / 0.7333);
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  display: grid;
+  grid-template-columns: 60px 1fr 60px;
+  align-items: center;
+  gap: var(--ui-spacing-14px);
+  margin: -25px 5% 12px;
+  border: 0;
+  padding: 8px 12px;
+  position: relative;
+  z-index: 15;
+}
+.citadel-table-active-label {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-spacing-6px);
+  font-size: .75rem;
+  color: var(--theme-primary-accent);
+}
+.citadel-table-active-label strong {
+  font: 600 clamp(1rem,1.8vw,1.4rem) Georgia,serif;
+  letter-spacing: .03em;
+  color: var(--theme-primary-text);
+}
+.citadel-orbit-step {
+  background: none;
+  border: 0;
+  color: var(--theme-primary-text);
+  font-size: 2.25rem;
+  cursor: pointer;
+  text-shadow: 0 0 11px var(--theme-accent-muted);
+  transition: transform .2s,text-shadow .2s;
+}
+.citadel-orbit-step:hover,.citadel-orbit-step:focus-visible {
+  transform: scale(1.2);
+  text-shadow: 0 0 22px var(--theme-primary-accent);
+}
+@media(max-width:750px) {
+  .citadel-map-frame-constructed {
+    perspective: 900px;
+    padding: 5px;
+  }
+  .citadel-physical-table {
+    width: 95%;
+    margin: 15px auto 78px;
+    padding: 9px 11px 24px;
+    aspect-ratio: 1.15;
+    transform: rotateX(49deg);
+  }
+  .citadel-landmark {
+    width: clamp(64px,16vw,95px);
+    height: clamp(75px,18vw,110px);
+    transform: translate(-50%,-55%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-49deg);
+  }
+  .citadel-landmark:hover,.citadel-landmark:focus-visible {
+    transform: translate(-50%,-55%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-49deg) scale(1.07);
+  }
+  .citadel-landmark-name {
+    min-width: 0;
+    width: 90px;
+    font-size: var(--ui-font-size-9px);
+  }
+  .citadel-map-frame-constructed .citadel-map-caption {
+    margin: 0;
+    grid-template-columns: 38px 1fr 38px;
+  }
+  .citadel-table-edge {
+    height: 30px;
+    bottom: -15px;
+    font-size: .4rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-table-map {
+    transition: none;
+  }
+}
+/* V100 — circular war wheel, viewed from a seated position */
+.citadel-map-frame-constructed {
+  perspective: 1450px;
+  perspective-origin: 50% 24%;
+  padding: 0 10px 30px;
+}
+.citadel-physical-table {
+  width: min(94%,990px);
+  aspect-ratio: 1/1;
+  max-height: none;
+  margin: -105px auto -85px;
+  border-radius: 50%;
+  padding: clamp(14px,2vw,28px);
+  transform: rotateX(59deg);
+  background: conic-gradient(from 2deg,var(--theme-highlight-white),var(--theme-surface-raised),var(--theme-primary-accent),var(--theme-secondary-surface),var(--theme-highlight-white),var(--theme-surface-bright),var(--theme-primary-text));
+  box-shadow: 0 26px 0 var(--theme-secondary-surface),0 42px 0 var(--theme-steel-dark),0 59px 0 var(--theme-deep-shadow),0 95px 72px rgb(var(--theme-shadow-rgb) / 0.7333),inset 0 0 0 7px var(--theme-secondary-surface),inset 0 0 0 14px var(--theme-primary-accent);
+}
+.citadel-table-map {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: rotateZ(var(--table-rotation,0deg));
+  transition: transform 1150ms cubic-bezier(.24,.72,.16,1);
+  border: 10px solid var(--theme-steel-dark);
+  box-shadow: 0 0 0 4px var(--theme-primary-accent),0 0 0 13px var(--theme-antique-silver),inset 0 0 95px rgb(var(--theme-shadow-rgb) / 0.7333);
+  background: radial-gradient(circle at 43% 40%,var(--theme-surface-bright),var(--theme-panel-background) 70%,var(--theme-primary-background));
+}
+.citadel-war-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: .9;
+  pointer-events: none;
+}
+.citadel-map-markers {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.citadel-landmark {
+  width: clamp(73px,10vw,127px);
+  height: clamp(84px,11vw,135px);
+  transform: translate(-50%,-57%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-59deg);
+  z-index: 3;
+}
+.citadel-landmark:hover,.citadel-landmark:focus-visible {
+  transform: translate(-50%,-57%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-59deg) scale(1.07);
+}
+.citadel-landmark.is-active {
+  filter: drop-shadow(0 0 18px var(--theme-primary-accent));
+  z-index: 10;
+}
+.citadel-landmark-name {
+  min-width: 125px;
+  font-size: clamp(10px,1vw,13px);
+}
+.citadel-table-edge {
+  bottom: -24px;
+  left: 20%;
+  right: 20%;
+  height: 42px;
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  margin: 20px auto 12px;
+  max-width: 760px;
+  position: relative;
+  z-index: 20;
+}
+.citadel-battle-report {
+  position: relative;
+  border: 1px solid var(--theme-primary-accent);
+  box-shadow: 0 12px 40px rgb(var(--theme-shadow-rgb) / 0.5333), inset 0 0 35px rgb(var(--theme-accent-muted-rgb) / 0.0824);
+  transform: translateY(24px);
+  opacity: 0;
+  transition: opacity .48s ease,transform .48s ease;
+}
+.citadel-battle-report.is-revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+.citadel-battle-report .citadel-briefing-head {
+  letter-spacing: var(--ui-letter-spacing-0-2em);
+  color: var(--theme-primary-text);
+}
+@media(max-width:750px) {
+  .citadel-physical-table {
+    width: 106%;
+    margin: -15px 0 -16px -3%;
+    aspect-ratio: 1/1;
+    transform: rotateX(54deg);
+    padding: 9px;
+  }
+  .citadel-table-map {
+    border-width: 5px;
+  }
+  .citadel-landmark {
+    width: clamp(55px,15vw,84px);
+    height: clamp(65px,17vw,95px);
+    transform: translate(-50%,-56%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-54deg);
+  }
+  .citadel-landmark:hover,.citadel-landmark:focus-visible {
+    transform: translate(-50%,-56%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-54deg) scale(1.05);
+  }
+  .citadel-landmark-name {
+    min-width: 0;
+    width: 90px;
+    font-size: var(--ui-font-size-9px);
+  }
+  .citadel-map-frame-constructed {
+    padding: 6px 4px 15px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-battle-report {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* V101 | Raised miniature terrain on the circular rotating war table */
+.citadel-table-map {
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+.citadel-war-map-svg {
+  z-index: 0;
+  opacity: .96;
+}
+.citadel-map-markers {
+  z-index: 5;
+}
+.citadel-terrain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.citadel-terrain-mountain {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  width: 12%;
+  height: 20%;
+  transform: translate(-50%,-74%) rotateX(-59deg) translateZ(12px) scale(var(--ts));
+  transform-origin: 50% 100%;
+  filter: drop-shadow(12px 10px 4px rgb(var(--theme-shadow-rgb) / 0.5333));
+}
+.citadel-terrain-mountain i {
+  position: absolute;
+  display: block;
+}
+.citadel-mountain-shadow {
+  left: 6%;
+  bottom: 2%;
+  width: 90%;
+  height: 25%;
+  border-radius: 50%;
+  background: rgb(var(--theme-primary-background-rgb) / 0.5020);
+  filter: blur(5px);
+}
+.citadel-mountain-peak {
+  inset: 0;
+  clip-path: polygon(49% 0%,74% 33%,98% 93%,66% 100%,1% 94%,24% 44%);
+  background: linear-gradient(111deg,var(--theme-steel-dark) 5%,var(--theme-accent-muted) 34%,var(--theme-primary-text) 48%,var(--theme-surface-bright) 51%,var(--theme-panel-background) 86%);
+  box-shadow: inset -8px -4px 12px rgb(var(--theme-deep-shadow-rgb) / 0.7020);
+}
+.citadel-mountain-snow {
+  left: 26%;
+  top: 0;
+  width: 48%;
+  height: 35%;
+  clip-path: polygon(48% 0,100% 100%,72% 79%,54% 95%,31% 70%,0% 100%);
+  background: linear-gradient(110deg,var(--theme-highlight-white),var(--theme-primary-accent) 55%,var(--theme-antique-silver));
+}
+.citadel-terrain-tree {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  width: 2.2%;
+  height: 5.7%;
+  transform: translate(-50%,-79%) rotateX(-59deg) translateZ(8px) scale(var(--ts));
+  transform-origin: 50% 100%;
+  filter: drop-shadow(3px 4px 2px rgb(var(--theme-deep-shadow-rgb) / 0.5647));
+}
+.citadel-terrain-tree i,.citadel-terrain-tree b {
+  position: absolute;
+  display: block;
+}
+.citadel-terrain-tree i {
+  width: 16%;
+  height: 40%;
+  left: 42%;
+  bottom: 0;
+  background: var(--theme-antique-silver);
+}
+.citadel-terrain-tree b {
+  width: 100%;
+  height: 92%;
+  left: 0;
+  top: 0;
+  clip-path: polygon(50% 0,90% 43%,71% 43%,100% 84%,0 84%,29% 43%,10% 43%);
+  background: linear-gradient(102deg,var(--theme-panel-background),#3a7466 47%,var(--theme-steel-dark) 67%,var(--theme-primary-background));
+  border-bottom: 2px solid var(--theme-primary-silver);
+}
+@media(max-width:750px) {
+  .citadel-terrain-mountain {
+    width: 14%;
+    height: 21%;
+  }
+  .citadel-terrain-tree {
+    width: 2.6%;
+    height: 6.5%;
+  }
+}
+/* V102: lower eye-line holographic terrain table, with readable commanding landmarks */
+.citadel-map-frame-constructed {
+  perspective: 1250px;
+  perspective-origin: 50% 15%;
+  background: radial-gradient(ellipse at 50% 30%,rgb(var(--theme-surface-bright-rgb) / 0.2667),var(--theme-primary-background) 69%,transparent 89%);
+  overflow: visible;
+}
+.citadel-physical-table {
+  width: min(96%,1120px);
+  transform: rotateX(68deg);
+  margin: -132px auto -139px;
+  box-shadow: 0 24px 0 var(--theme-secondary-surface),0 39px 0 var(--theme-steel-dark),0 58px 0 var(--theme-deep-shadow),0 95px 85px rgb(var(--theme-shadow-rgb) / 0.8000),inset 0 0 0 7px var(--theme-antique-silver),inset 0 0 0 14px var(--theme-primary-accent);
+}
+.citadel-table-map {
+  overflow: visible;
+  background: radial-gradient(circle at 48% 46%,var(--theme-surface-raised),var(--theme-panel-background) 65%,var(--theme-primary-background));
+  box-shadow: 0 0 0 4px var(--theme-metallic-highlight),0 0 0 13px var(--theme-secondary-surface),inset 0 0 85px var(--theme-deep-shadow),0 0 32px rgb(var(--theme-accent-muted-rgb) / 0.2706);
+}
+.citadel-war-map-svg {
+  opacity: .67;
+}
+.citadel-war-map-svg path[stroke="url(#citRiver)"] {
+  filter: drop-shadow(0 0 6px var(--theme-accent-muted));
+}
+.citadel-terrain-mountain {
+  width: 12.5%;
+  height: 28%;
+  transform: translate(-50%,-89%) rotateX(-68deg) translateZ(26px) scale(var(--ts));
+  filter: drop-shadow(19px 19px 7px rgb(var(--theme-primary-background-rgb) / 0.6902)) drop-shadow(0 0 10px rgb(var(--theme-accent-muted-rgb) / 0.4314));
+  z-index: 2;
+}
+.citadel-mountain-peak {
+  clip-path: polygon(50% 0,61% 14%,70% 28%,85% 55%,100% 98%,72% 95%,58% 100%,0 98%,22% 57%,38% 22%);
+  background: linear-gradient(105deg,var(--theme-panel-background) 3%,var(--theme-accent-muted) 25%,var(--theme-primary-accent) 47%,var(--theme-surface-raised) 50%,var(--theme-panel-background) 91%);
+  box-shadow: var(--ui-shadow-none);
+}
+.citadel-mountain-snow {
+  left: 30%;
+  top: 0;
+  width: 40%;
+  height: 37%;
+  background: linear-gradient(112deg,var(--theme-highlight-white),var(--theme-hover-highlight) 50%,var(--theme-surface-bright));
+  filter: drop-shadow(0 0 6px var(--theme-primary-accent));
+}
+.citadel-mountain-shadow {
+  background: rgb(var(--theme-primary-background-rgb) / 0.4941);
+  filter: blur(9px);
+}
+.citadel-terrain-tree {
+  width: 2.5%;
+  height: 8.5%;
+  transform: translate(-50%,-89%) rotateX(-68deg) translateZ(12px) scale(var(--ts));
+  filter: drop-shadow(3px 8px 3px rgb(var(--theme-shadow-rgb) / 0.8000)) drop-shadow(0 0 4px rgb(var(--theme-accent-muted-rgb) / 0.3216));
+}
+.citadel-terrain-tree b {
+  background: linear-gradient(95deg,var(--theme-panel-background),var(--theme-surface-bright) 40%,var(--theme-surface-raised) 62%,var(--theme-primary-background));
+  border-bottom: 1px solid var(--theme-primary-accent);
+}
+.citadel-landmark {
+  width: clamp(105px,12vw,158px);
+  height: clamp(112px,14vw,166px);
+  transform: translate(-50%,-72%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-68deg) translateZ(40px);
+  filter: drop-shadow(0 0 8px var(--theme-primary-accent));
+  z-index: 6;
+}
+.citadel-landmark:hover,.citadel-landmark:focus-visible {
+  transform: translate(-50%,-72%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-68deg) translateZ(45px) scale(1.12);
+}
+.citadel-landmark.is-active {
+  filter: drop-shadow(0 0 17px var(--theme-accent-muted)) drop-shadow(0 0 27px var(--theme-primary-accent));
+  z-index: 12;
+}
+.citadel-landmark-building {
+  filter: drop-shadow(0 0 10px var(--theme-accent-muted));
+}
+.citadel-landmark-name {
+  font-size: clamp(11px,1.05vw,14px);
+  min-width: 142px;
+  background: rgb(var(--theme-primary-background-rgb) / 0.9333);
+  border: 1px solid var(--theme-primary-accent);
+  box-shadow: 0 0 15px rgb(var(--theme-accent-muted-rgb) / 0.5020),0 5px 11px rgb(var(--theme-shadow-rgb) / 0.8667);
+  padding: 6px 7px;
+}
+.citadel-landmark.is-active .citadel-landmark-name {
+  border-color: var(--theme-metallic-highlight);
+  box-shadow: 0 0 0 2px var(--theme-primary-accent),0 0 24px var(--theme-accent-muted);
+  color: var(--theme-primary-text);
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  margin: 12px auto 12px;
+}
+@media(max-width:750px) {
+  .citadel-physical-table {
+    width: 108%;
+    transform: rotateX(66deg);
+    margin: -25px 0 -45px -4%;
+  }
+  .citadel-terrain-mountain {
+    width: 15%;
+    height: 29%;
+    transform: translate(-50%,-89%) rotateX(-66deg) translateZ(14px) scale(var(--ts));
+  }
+  .citadel-terrain-tree {
+    width: 3%;
+    height: 9%;
+    transform: translate(-50%,-89%) rotateX(-66deg) translateZ(7px) scale(var(--ts));
+  }
+  .citadel-landmark {
+    width: clamp(62px,16vw,96px);
+    height: clamp(77px,19vw,115px);
+    transform: translate(-50%,-70%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-66deg) translateZ(22px);
+  }
+  .citadel-landmark:hover,.citadel-landmark:focus-visible {
+    transform: translate(-50%,-70%) rotateZ(calc(-1 * var(--counter-angle))) rotateX(-66deg) translateZ(25px) scale(1.08);
+  }
+  .citadel-landmark-name {
+    font-size: var(--ui-font-size-9px);
+    min-width: 0;
+    width: 100px;
+    padding: 3px;
+  }
+}
+/* V103 real WebGL Citadel holographic terrain */
+.citadel-map-frame-constructed {
+  padding: 12px 12px 22px!important;
+  perspective: none!important;
+  overflow: hidden!important;
+  background: radial-gradient(ellipse at 50% 48%,var(--theme-secondary-surface) 0%,var(--theme-primary-background) 73%)!important;
+}
+.citadel-webgl-scene {
+  height: clamp(460px,54vw,710px);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 55%,var(--theme-secondary-surface),var(--theme-deep-shadow) 76%);
+  border: 1px solid rgb(var(--theme-accent-muted-rgb) / 0.2000);
+  box-shadow: inset 0 0 80px rgb(var(--theme-shadow-rgb) / 0.5333);
+}
+#citadelTerrainCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.citadel-webgl-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.citadel-webgl-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-100%);
+  background: linear-gradient(125deg,rgb(var(--theme-panel-background-rgb) / 0.9098),rgb(var(--theme-secondary-surface-rgb) / 0.9294));
+  border: 1px solid var(--theme-primary-accent);
+  color: var(--theme-primary-text);
+  border-radius: var(--ui-radius-8px);
+  padding: 7px 10px;
+  max-width: 176px;
+  min-width: 110px;
+  font: 700 clamp(10px,1.04vw,14px)/1.2 Georgia,serif;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  gap: var(--ui-spacing-7px);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 15px rgb(var(--theme-accent-muted-rgb) / 0.3686),0 6px 16px rgb(var(--theme-shadow-rgb) / 0.5333);
+  transition: background .3s,box-shadow .3s,filter .3s;
+  white-space: normal;
+  z-index: 5;
+}
+.citadel-webgl-marker.is-active {
+  border: 2px solid var(--theme-metallic-highlight);
+  background: linear-gradient(115deg,var(--theme-surface-bright),var(--theme-panel-background));
+  box-shadow: 0 0 29px var(--theme-primary-accent),0 4px 19px var(--theme-deep-shadow);
+  filter: brightness(1.2);
+}
+.citadel-webgl-marker:hover,.citadel-webgl-marker:focus-visible {
+  background: var(--theme-surface-bright);
+  outline: 2px solid var(--theme-metallic-highlight);
+}
+.citadel-marker-glyph {
+  font-size: 20px;
+  color: var(--theme-primary-text);
+}
+.citadel-marker-text {
+  display: block;
+}
+.citadel-webgl-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--theme-primary-accent);
+  letter-spacing: var(--ui-letter-spacing-0-13em);
+  font: 10px Georgia,serif;
+  text-shadow: 0 2px 6px var(--theme-shadow);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.citadel-webgl-scene.is-unavailable:after {
+  content: "WebGL unavailable — enable graphics acceleration in your browser";
+  position: absolute;
+  top: 45%;
+  left: 0;
+  right: 0;
+  color: var(--theme-primary-text);
+  text-align: center;
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  margin: 8px auto 2px!important;
+}
+@media(max-width:680px) {
+  .citadel-webgl-scene {
+    height: 500px;
+  }
+  .citadel-webgl-marker {
+    min-width: 76px;
+    max-width: 106px;
+    padding: 5px;
+    font-size: var(--ui-font-size-9px);
+  }
+  .citadel-marker-glyph {
+    font-size: var(--ui-font-size-15px);
+  }
+  .citadel-webgl-hint {
+    font-size: 8px;
+  }
+}
+/* V104: visible geographic fallback until the WebGL scene draws successfully. */
+.citadel-terrain-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .3s ease;
+}
+.citadel-terrain-fallback svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 15px 20px var(--theme-deep-shadow));
+}
+#citadelTerrainCanvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.citadel-webgl-scene.is-rendering #citadelTerrainCanvas {
+  opacity: 1;
+}
+.citadel-webgl-scene.is-rendering .citadel-terrain-fallback {
+  opacity: 0;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker {
+  visibility: visible!important;
+  opacity: 1!important;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker:nth-child(1) {
+  left: 50%!important;
+  top: 77%!important;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker:nth-child(2) {
+  left: 78%!important;
+  top: 67%!important;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker:nth-child(3) {
+  left: 75%!important;
+  top: 34%!important;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker:nth-child(4) {
+  left: 50%!important;
+  top: 24%!important;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker:nth-child(5) {
+  left: 25%!important;
+  top: 34%!important;
+}
+.citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker:nth-child(6) {
+  left: 22%!important;
+  top: 67%!important;
+}
+.citadel-webgl-scene.is-unavailable:after {
+  content: "3D graphics unavailable — showing the interactive terrain map";
+  top: auto;
+  bottom: 38px;
+  font-size: var(--ui-font-size-12px);
+  pointer-events: none;
+}
+/* V105: fallback visibly turns in step with station selection if WebGL is unavailable. */
+.citadel-terrain-fallback svg {
+  transform: rotate(var(--citadel-fallback-angle,0deg));
+  transform-origin: 50% 54%;
+  transition: transform 1.15s cubic-bezier(.2,.7,.2,1);
+}
+.citadel-webgl-scene.is-rendering .citadel-webgl-marker {
+  will-change: left,top;
+}
+/* V109 — scale up the Citadel war table presentation */
+.citadel-maproom {
+  max-width: 1750px;
+}
+.citadel-webgl-scene {
+  height: clamp(720px,82vw,1120px);
+}
+.citadel-webgl-marker {
+  max-width: 220px;
+  min-width: 135px;
+  padding: 10px 13px;
+  font: 700 clamp(12px,1.16vw,16px)/1.2 Georgia,serif;
+}
+.citadel-marker-glyph {
+  font-size: clamp(18px,1.9vw,28px);
+}
+.citadel-webgl-hint {
+  bottom: 18px;
+  font-size: var(--ui-font-size-12px);
+  letter-spacing: .16em;
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  margin-top: 10px;
+}
+@media(max-width:680px) {
+  .citadel-webgl-scene {
+    height: 620px;
+  }
+  .citadel-webgl-marker {
+    min-width: 92px;
+    max-width: 126px;
+    padding: 6px 8px;
+    font-size: var(--ui-font-size-10px);
+  }
+  .citadel-marker-glyph {
+    font-size: 16px;
+  }
+}
+/* V110: transparent holographic stage, extra side space, arena-style rotation chevrons */
+.citadel-maproom {
+  max-width: 1850px;
+  padding-inline: 0;
+}
+.citadel-map-frame-constructed {
+  position: relative!important;
+  background: transparent!important;
+  overflow: visible!important;
+  padding: 0 67px 18px!important;
+}
+.citadel-webgl-scene {
+  width: 100%;
+  overflow: visible;
+  background: transparent!important;
+  border: 0!important;
+  border-radius: var(--ui-radius-0)!important;
+  box-shadow: var(--ui-shadow-none)!important;
+}
+.citadel-terrain-fallback {
+  overflow: hidden;
+}
+.citadel-terrain-fallback svg {
+  max-width: 100%;
+}
+.citadel-webgl-scene.is-rendering .citadel-terrain-fallback {
+  visibility: hidden;
+}
+.citadel-map-frame-constructed .citadel-map-caption {
+  display: flex!important;
+  justify-content: center!important;
+  margin: 0 auto 2px!important;
+  width: 100%;
+  border: 0!important;
+}
+.citadel-side-prev,.citadel-side-next {
+  position: absolute;
+  z-index: 30;
+  top: 43%;
+  width: 58px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(var(--theme-primary-accent-rgb) / 0.4667)!important;
+  background: linear-gradient(135deg,rgb(var(--theme-panel-background-rgb) / 0.4667),rgb(var(--theme-panel-background-rgb) / 0.5490))!important;
+  border-radius: var(--ui-radius-12px);
+  color: var(--theme-primary-text);
+  font-size: 2.8rem;
+  box-shadow: 0 0 25px rgb(var(--theme-accent-muted-rgb) / 0.1882), inset 0 0 18px rgb(var(--theme-primary-accent-rgb) / 0.0667);
+  transform: translateY(-50%);
+}
+.citadel-side-prev {
+  left: 3px;
+}
+.citadel-side-next {
+  right: 3px;
+}
+.citadel-side-prev:hover,.citadel-side-next:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: rgb(var(--theme-surface-raised-rgb) / 0.7333)!important;
+}
+.citadel-webgl-marker[style*="visibility: hidden"] {
+  pointer-events: none;
+}
+@media(max-width:680px) {
+  .citadel-map-frame-constructed {
+    padding: 0 33px 12px!important;
+  }
+  .citadel-side-prev,.citadel-side-next {
+    width: 32px;
+    height: 58px;
+    font-size: 1.7rem;
+    top: 42%;
+  }
+  .citadel-side-prev {
+    left: 0;
+  }
+  .citadel-side-next {
+    right: 0;
+  }
+}
+/* V111: larger and higher Citadel viewport, brighter holographic presentation */
+.citadel-warroom-intro--compact {
+  margin: 0 auto 8px!important;
+}
+.citadel-warroom-intro--compact p {
+  margin: .45rem 0 0;
+}
+.citadel-maproom {
+  max-width: 1920px!important;
+  padding-top: 0!important;
+}
+.citadel-map-frame-constructed {
+  padding: 0 82px 20px!important;
+  margin-top: -18px!important;
+}
+.citadel-webgl-scene {
+  height: clamp(790px,88vw,1240px)!important;
+  margin-top: -6px;
+}
+.citadel-terrain-fallback svg {
+  filter: drop-shadow(0 20px 24px rgb(var(--theme-primary-background-rgb) / 0.5333)) brightness(1.12) saturate(1.18);
+}
+#citadelTerrainCanvas {
+  filter: brightness(1.14) saturate(1.22) contrast(1.04);
+}
+.citadel-side-prev,.citadel-side-next {
+  top: 41.5%;
+  font-size: 3rem;
+}
+@media(max-width:680px) {
+  .citadel-map-frame-constructed {
+    padding: 0 38px 14px!important;
+    margin-top: -10px!important;
+  }
+  .citadel-webgl-scene {
+    height: 660px!important;
+  }
+}
+/* V112 Citadel refinements */
+.citadel-maproom {
+  max-width: 2000px!important;
+}
+.citadel-map-frame-constructed {
+  padding: 0 58px 12px!important;
+  margin-top: -26px!important;
+}
+.citadel-webgl-scene {
+  height: clamp(860px,92vw,1320px)!important;
+  margin-top: -16px;
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  overflow: visible!important;
+}
+#citadelTerrainCanvas {
+  filter: brightness(1.03) saturate(1.08) contrast(1.18)!important;
+}
+.citadel-side-prev,.citadel-side-next {
+  top: 39.5%!important;
+}
+@media(max-width:900px) {
+  .citadel-webgl-scene {
+    width: calc(100% + 20px);
+    margin-left: -10px;
+  }
+}
+@media(max-width:680px) {
+  .citadel-map-frame-constructed {
+    padding: 0 28px 10px!important;
+  }
+  .citadel-webgl-scene {
+    height: 700px!important;
+    width: 100%;
+    margin-left: 0;
+  }
+}
+/* V113 fantasy citadel landmark cities / contextual beacons */
+.citadel-webgl-marker {
+  border-color: var(--theme-metallic-highlight);
+  box-shadow: 0 0 17px rgb(var(--theme-metallic-highlight-rgb) / 0.5216),0 6px 16px rgb(var(--theme-shadow-rgb) / 0.5333);
+  background: linear-gradient(130deg,rgb(var(--theme-steel-dark-rgb) / 0.9098),rgb(var(--theme-steel-dark-rgb) / 0.9098));
+}
+.citadel-webgl-marker.is-active {
+  border-color: var(--theme-metallic-highlight);
+  background: linear-gradient(130deg,var(--theme-surface-raised),var(--theme-steel-mid));
+  box-shadow: 0 0 23px rgb(var(--theme-metallic-highlight-rgb) / 0.6902),0 3px 15px rgb(var(--theme-shadow-rgb) / 0.6667);
+}
+.citadel-marker-glyph {
+  color: var(--theme-primary-text);
+}
+/* V114: buildings provide the glowing click affordance; labels sit quietly above them. */
+.citadel-webgl-marker,.citadel-webgl-marker.is-active {
+  background: rgb(var(--theme-primary-background-rgb) / 0.8000)!important;
+  border: 1px solid rgb(var(--theme-primary-silver-rgb) / 0.6200)!important;
+  box-shadow: 0 5px 12px rgb(var(--theme-shadow-rgb) / 0.6000)!important;
+  filter: none!important;
+  color: var(--theme-primary-text)!important;
+}
+.citadel-webgl-marker {
+  padding: 7px 11px;
+  min-width: 115px;
+  max-width: 200px;
+  border-radius: var(--ui-radius-5px);
+  transform: translate(-50%,-110%);
+  font: 600 clamp(11px,1.07vw,15px)/1.2 Georgia,serif;
+}
+.citadel-webgl-marker.is-active {
+  border-color: var(--theme-metallic-highlight)!important;
+  background: rgb(var(--theme-primary-background-rgb) / 0.9200)!important;
+}
+.citadel-webgl-marker:hover,.citadel-webgl-marker:focus-visible {
+  outline: 1px solid var(--theme-metallic-highlight);
+  background: var(--theme-steel-dark)!important;
+}
+.citadel-marker-glyph {
+  color: var(--theme-secondary-text)!important;
+  font-size: 17px;
+}
+/* V115: interactive building glow, calm nameplate labels, and clearer miniatures */
+.citadel-webgl-marker,.citadel-webgl-marker.is-active {
+  box-shadow: 0 3px 9px rgb(var(--theme-shadow-rgb) / 0.7333)!important;
+  filter: none!important;
+  background: rgb(var(--theme-primary-background-rgb) / 0.8600)!important;
+  border: 1px solid rgb(var(--theme-primary-silver-rgb) / 0.6510)!important;
+  color: var(--theme-primary-text)!important;
+  transition: opacity .16s ease,background .16s ease!important;
+}
+.citadel-webgl-marker:hover,.citadel-webgl-marker:focus-visible {
+  background: rgb(var(--theme-steel-dark-rgb) / 0.9600)!important;
+  border-color: var(--theme-metallic-highlight)!important;
+  box-shadow: 0 5px 12px rgb(var(--theme-shadow-rgb) / 0.8000)!important;
+}
+.citadel-webgl-marker {
+  transform: translate(-50%,-103%)!important;
+  max-width: 155px!important;
+  min-width: 95px!important;
+  padding: 5px 8px!important;
+  font: 600 clamp(10px,1vw,13px)/1.18 Georgia,serif!important;
+}
+.citadel-marker-glyph {
+  color: var(--theme-primary-text)!important;
+  font-size: var(--ui-font-size-15px)!important;
+}
+/* V116: building-attached clickable aura plus separate calm name tag. */
+.citadel-webgl-scene.is-rendering .citadel-webgl-marker,
+.citadel-webgl-marker,.citadel-webgl-marker.is-active {
+  position: absolute!important;
+  width: 102px!important;
+  height: 96px!important;
+  min-width: 0!important;
+  max-width: none!important;
+  padding: 0!important;
+  border: 0!important;
+  background: transparent!important;
+  box-shadow: var(--ui-shadow-none)!important;
+  outline: none!important;
+  filter: none!important;
+  display: block!important;
+  transform: translate(-50%,-50%)!important;
+  overflow: visible!important;
+  transition: opacity .14s ease!important;
+}
+.citadel-building-aura {
+  position: absolute;
+  inset: 6px 7px 6px;
+  background: radial-gradient(ellipse at 50% 52%,rgb(var(--theme-highlight-white-rgb) / 0.4200) 0%,rgb(var(--theme-primary-silver-rgb) / 0.2700) 23%,rgb(var(--theme-primary-silver-rgb) / 0.1300) 42%,transparent 72%);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 13px rgb(var(--theme-primary-silver-rgb) / 0.8000));
+  animation: citadel-aura-pulse 3.4s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.citadel-webgl-marker.is-active .citadel-building-aura,
+.citadel-webgl-marker:hover .citadel-building-aura,
+.citadel-webgl-marker:focus-visible .citadel-building-aura {
+  background: radial-gradient(ellipse,rgb(var(--theme-highlight-white-rgb) / 0.6300),rgb(var(--theme-primary-silver-rgb) / 0.4000) 29%,rgb(var(--theme-primary-silver-rgb) / 0.1700) 54%,transparent 78%);
+  filter: drop-shadow(0 0 18px var(--theme-metallic-highlight));
+}
+.citadel-marker-name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--ui-spacing-6px);
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-width: 110px;
+  max-width: 190px;
+  padding: 6px 9px;
+  color: var(--theme-primary-text);
+  background: rgb(var(--theme-primary-background-rgb) / 0.9100);
+  border: 1px solid rgb(var(--theme-primary-silver-rgb) / 0.8000);
+  border-radius: var(--ui-radius-5px);
+  box-shadow: 0 3px 12px rgb(var(--theme-shadow-rgb) / 0.6667);
+  font: 600 12px/1.17 Georgia,serif;
+  text-align: center;
+  pointer-events: none;
+}
+.citadel-webgl-marker.is-active .citadel-marker-name {
+  border-color: var(--theme-metallic-highlight);
+  background: rgb(var(--theme-steel-dark-rgb) / 0.9300);
+}
+.citadel-webgl-marker:hover .citadel-marker-name,.citadel-webgl-marker:focus-visible .citadel-marker-name {
+  border-color: var(--theme-metallic-highlight);
+  background: var(--theme-steel-dark);
+}
+.citadel-marker-name .citadel-marker-glyph {
+  font-size: 17px;
+  color: var(--theme-primary-text);
+}
+.citadel-marker-name .citadel-marker-text {
+  display: block;
+}
+@keyframes citadel-aura-pulse {
+  0%,100% {
+    opacity: .76;
+    transform: scale(.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.17);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-building-aura {
+    animation: none!important;
+  }
+}
+@media(max-width:680px) {
+  .citadel-webgl-marker {
+    width: 68px!important;
+    height: 72px!important;
+  }
+  .citadel-marker-name {
+    min-width: 75px;
+    max-width: 130px;
+    padding: 4px 6px;
+    font-size: var(--ui-font-size-10px);
+  }
+}
+/* V117 — model-locked glow and nameplate. Both project from one true 3D building anchor. */
+.citadel-webgl-marker {
+  width: clamp(64px,7.8vw,116px)!important;
+  height: clamp(72px,8vw,120px)!important;
+}
+.citadel-building-aura {
+  inset: 7% 1% 7%;
+  transform-origin: center center;
+  background: radial-gradient(ellipse,rgb(var(--theme-metallic-highlight-rgb) / 0.5100) 0%,rgb(var(--theme-primary-silver-rgb) / 0.3700) 23%,rgb(var(--theme-primary-silver-rgb) / 0.2000) 44%,transparent 74%);
+  filter: blur(8px) drop-shadow(0 0 14px rgb(var(--theme-primary-silver-rgb) / 0.7500));
+}
+.citadel-marker-name {
+  bottom: calc(100% + 2px);
+  border-color: rgb(var(--theme-primary-silver-rgb) / 0.6500);
+  background: rgb(var(--theme-primary-background-rgb) / 0.8800);
+  box-shadow: 0 2px 8px rgb(var(--theme-shadow-rgb) / 0.6667)!important;
+}
+.citadel-webgl-marker.is-active .citadel-building-aura {
+  filter: blur(7px) drop-shadow(0 0 17px var(--theme-primary-silver));
+}
+@media(max-width:680px) {
+  .citadel-webgl-marker {
+    width: 66px!important;
+    height: 73px!important;
+  }
+}
+/* V137 — single selected software dossier, navy and silver. */
+.citadel-maproom .citadel-map-offer {
+  max-width: 850px;
+  margin: 6px auto 34px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: var(--ui-radius-12px);
+  background: linear-gradient(110deg,var(--theme-primary-background),var(--theme-panel-background));
+  box-shadow: 0 12px 35px rgb(var(--theme-shadow-rgb) / 0.4000);
+  color: var(--theme-primary-text);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .2s,transform .2s;
+  pointer-events: none;
+}
+.citadel-maproom .citadel-map-offer.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.citadel-offer-prefix,.citadel-dossier-kicker,.citadel-dossier-room,.citadel-spec-label {
+  font: 600 .72rem/1.5 system-ui,sans-serif;
+  letter-spacing: var(--ui-letter-spacing-0-13em);
+  text-transform: uppercase;
+  color: var(--theme-secondary-text);
+}
+.citadel-map-offer strong {
+  font: 600 1.13rem Georgia,serif;
+}
+#citadelExploreProject {
+  border: 1px solid var(--theme-primary-accent);
+  border-radius: var(--ui-radius-7px);
+  background: linear-gradient(135deg,var(--theme-secondary-surface),var(--theme-panel-background));
+  color: var(--theme-primary-text);
+  padding: 10px 16px;
+  font: 700 .88rem system-ui,sans-serif;
+  cursor: pointer;
+}
+#citadelExploreProject:hover,#citadelExploreProject:focus-visible {
+  background: var(--theme-surface-bright);
+  outline: 2px solid var(--theme-metallic-highlight);
+  outline-offset: 2px;
+}
+.citadel-dossier-section[hidden] {
+  display: none!important;
+}
+.citadel-dossier-section {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  scroll-margin-top: 28px;
+}
+.citadel-dossier-section .citadel-command-stage {
+  min-height: 0;
+  padding: clamp(22px,3.5vw,48px);
+  background: linear-gradient(145deg,var(--theme-panel-background),var(--theme-primary-background) 63%,var(--theme-panel-background));
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: 15px;
+  box-shadow: 0 0 0 5px var(--theme-deep-shadow),0 20px 70px rgb(var(--theme-shadow-rgb) / 0.5333),inset 0 0 55px rgb(var(--theme-primary-accent-rgb) / 0.0706);
+}
+.citadel-dossier-section .citadel-battle-report {
+  transform: none;
+  opacity: 1;
+}
+.citadel-dossier-inner {
+  color: var(--theme-primary-text);
+}
+.citadel-dossier-back {
+  border: 0;
+  background: transparent;
+  color: var(--theme-primary-text);
+  font: 600 .9rem system-ui,sans-serif;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-spacing-9px);
+  cursor: pointer;
+  padding: 6px 0 16px;
+}
+.citadel-dossier-back span {
+  font-size: 1.4rem;
+}
+.citadel-dossier-back:hover,.citadel-dossier-back:focus-visible {
+  color: var(--theme-primary-text);
+  text-decoration: underline;
+  outline-color: var(--theme-primary-accent);
+}
+.citadel-dossier-kicker {
+  border-top: 1px solid var(--theme-antique-silver);
+  padding-top: 19px;
+  margin-bottom: 12px;
+}
+.citadel-dossier-kicker span {
+  margin: 0 7px;
+  color: var(--theme-secondary-text);
+}
+.citadel-dossier-header {
+  margin-bottom: 30px;
+}
+.citadel-dossier-section .citadel-dossier-header h2 {
+  font: 700 clamp(2rem,4vw,3.3rem)/1.15 Georgia,serif;
+  color: var(--theme-primary-text);
+  margin: 9px 0 10px;
+}
+.citadel-dossier-header p {
+  margin: 0;
+  color: var(--theme-primary-accent);
+}
+.citadel-dossier-top {
+  display: grid;
+  grid-template-columns: minmax(0,1.18fr) minmax(0,1fr);
+  gap: clamp(20px,3vw,40px);
+  align-items: start;
+}
+.citadel-dossier-gallery,.citadel-dossier-specs {
+  min-width: 0;
+}
+.citadel-gallery-viewport {
+  overflow: hidden;
+  background: var(--theme-primary-background);
+  border: 1px solid var(--theme-antique-silver);
+  border-radius: var(--ui-radius-9px);
+  outline-offset: 4px;
+}
+.citadel-gallery-slides {
+  display: flex;
+  transition: transform .45s cubic-bezier(.22,.78,.2,1);
+}
+.citadel-gallery-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.citadel-gallery-placeholder {
+  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: radial-gradient(circle at 60% 15%,var(--theme-secondary-surface),var(--theme-primary-background) 70%);
+  color: var(--theme-primary-text);
+  padding: 30px;
+  text-align: center;
+}
+.citadel-gallery-visual {
+  position: relative;
+  width: min(75%,330px);
+  height: 43%;
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: var(--ui-radius-6px);
+  background: var(--theme-panel-background);
+  box-shadow: 0 12px 28px rgb(var(--theme-shadow-rgb) / 0.5333);
+}
+.citadel-gallery-lines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 19%;
+  border-bottom: 1px solid var(--theme-antique-silver);
+  background: var(--theme-surface-raised);
+}
+.citadel-gallery-sidebar {
+  position: absolute;
+  left: 0;
+  top: 19%;
+  bottom: 0;
+  width: 22%;
+  background: repeating-linear-gradient(180deg,var(--theme-secondary-surface) 0 5px,var(--theme-panel-background) 5px 16px);
+  border-right: 1px solid var(--theme-antique-silver);
+}
+.citadel-gallery-main {
+  position: absolute;
+  left: 27%;
+  top: 31%;
+  right: 7%;
+  bottom: 10%;
+  background: linear-gradient(180deg,var(--theme-surface-bright) 0 15%,transparent 15% 24%,var(--theme-surface-raised) 24% 42%,transparent 42% 53%,var(--theme-steel-mid) 53% 75%,transparent 75%);
+  border-radius: var(--ui-radius-4px);
+}
+.citadel-gallery-placeholder-label {
+  font: 600 1rem Georgia,serif;
+}
+.citadel-gallery-placeholder small {
+  color: var(--theme-secondary-text);
+}
+.citadel-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.citadel-gallery-arrow {
+  width: 38px;
+  height: 36px;
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: var(--ui-radius-6px);
+  background: var(--theme-panel-background);
+  color: var(--theme-primary-text);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.citadel-gallery-arrow:hover,.citadel-gallery-arrow:focus-visible {
+  background: var(--theme-surface-raised);
+  outline: 2px solid var(--theme-primary-accent);
+}
+.citadel-gallery-dots {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.citadel-gallery-dot {
+  padding: 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--theme-accent-muted);
+  border-radius: 50%;
+  background: var(--theme-surface-bright);
+  cursor: pointer;
+}
+.citadel-gallery-dot.is-current {
+  background: var(--theme-metallic-highlight);
+  border-color: var(--theme-metallic-highlight);
+  box-shadow: 0 0 8px rgb(var(--theme-primary-accent-rgb) / 0.5020);
+  transform: scale(1.18);
+}
+.citadel-gallery-caption {
+  color: var(--theme-primary-accent);
+  text-align: center;
+  font-size: var(--ui-font-size-0-8rem);
+  margin: 10px 0 0;
+}
+.citadel-gallery-caption span {
+  color: var(--theme-secondary-text);
+}
+.citadel-dossier-specs {
+  padding: 2px 0;
+}
+.citadel-dossier-specs h3 {
+  font: 700 1.25rem Georgia,serif;
+  color: var(--theme-primary-text);
+  margin: 0 0 21px;
+}
+.citadel-spec-item {
+  border-top: 1px solid var(--theme-steel-mid);
+  padding: 13px 0;
+}
+.citadel-spec-item p {
+  line-height: 1.65;
+  color: var(--theme-primary-text);
+  margin: 5px 0 0;
+  font-size: .91rem;
+}
+.citadel-spec-item ul {
+  padding-left: 20px;
+  margin: 9px 0 0;
+  color: var(--theme-primary-text);
+  font-size: .91rem;
+  line-height: 1.65;
+}
+.citadel-spec-item li {
+  margin-bottom: 6px;
+}
+.citadel-dossier-story {
+  border-top: 1px solid var(--theme-antique-silver);
+  margin-top: 33px;
+  padding-top: 27px;
+}
+.citadel-story-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-spacing-14px);
+  margin-bottom: 18px;
+}
+.citadel-story-rule {
+  width: 27px;
+  height: 2px;
+  background: var(--theme-primary-accent);
+}
+.citadel-dossier-story h3 {
+  font: 700 1.45rem Georgia,serif;
+  margin: 0;
+  color: var(--theme-primary-text);
+}
+.citadel-dossier-story h4 {
+  font: 700 1.08rem Georgia,serif;
+  color: var(--theme-primary-text);
+  margin: 23px 0 7px;
+}
+.citadel-dossier-story p {
+  line-height: 1.85;
+  color: var(--theme-primary-accent);
+  font-size: .96rem;
+  max-width: 95ch;
+  margin: 0 0 15px;
+}
+.citadel-dossier-story p.citadel-dossier-lead {
+  color: var(--theme-primary-text);
+  font-size: 1.07rem;
+}
+.citadel-dossier-story p.citadel-dossier-editorial {
+  color: var(--theme-secondary-text);
+  font-style: italic;
+  font-size: .86rem;
+}
+@media(max-width:760px) {
+  .citadel-dossier-top {
+    grid-template-columns: 1fr;
+  }
+  .citadel-dossier-section {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  .citadel-maproom .citadel-map-offer {
+    margin: 8px 10px 32px;
+  }
+  .citadel-dossier-section .citadel-command-stage {
+    padding: 20px;
+  }
+  .citadel-dossier-header {
+    margin-bottom: 21px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-gallery-slides,.citadel-maproom .citadel-map-offer {
+    transition: none!important;
+  }
+}
+/* V138: project offer belongs ON the war table, above canvas but below label popups. */
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer {
+  position: absolute;
+  z-index: 22;
+  left: 50%;
+  bottom: clamp(35px,7%,94px);
+  width: min(92%,560px);
+  max-width: 560px;
+  margin: 0!important;
+  padding: 13px 18px;
+  transform: translate(-50%,8px);
+  border: 1px solid var(--theme-primary-silver);
+  background: linear-gradient(115deg,rgb(var(--theme-primary-background-rgb) / 0.9600),rgb(var(--theme-panel-background-rgb) / 0.9600));
+  box-shadow: 0 8px 30px rgb(var(--theme-shadow-rgb) / 0.7333),0 0 0 1px rgb(var(--theme-accent-muted-rgb) / 0.2000);
+  backdrop-filter: blur(9px);
+  border-radius: var(--ui-radius-10px);
+  gap: 8px 13px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer.is-visible {
+  transform: translate(-50%,0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer .citadel-offer-prefix {
+  width: 100%;
+  text-align: center;
+  font-size: .64rem;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer strong {
+  font-size: clamp(.89rem,1.1vw,1.08rem);
+  text-align: center;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer #citadelExploreProject {
+  flex-shrink: 0;
+}
+@media(max-width:700px) {
+  .citadel-maproom .citadel-webgl-scene .citadel-map-offer {
+    bottom: 34px;
+    padding: 10px 12px;
+    width: min(95%,370px);
+    gap: var(--ui-spacing-7px);
+  }
+  .citadel-maproom .citadel-webgl-scene .citadel-map-offer strong {
+    font-size: var(--ui-font-size-0-88rem);
+  }
+  .citadel-maproom .citadel-webgl-scene .citadel-map-offer #citadelExploreProject {
+    padding: 7px 10px;
+    font-size: var(--ui-font-size-0-78rem);
+  }
+}
+/* V139: the invitation follows the selected landmark in 3D screen space. */
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  width: 196px;
+  max-width: calc(100% - 24px);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-spacing-5px);
+  text-align: center;
+  transform: none!important;
+  transition: opacity .18s ease,visibility .18s ease;
+  border: 1px solid var(--theme-primary-accent);
+  border-radius: var(--ui-radius-10px);
+  background: linear-gradient(145deg,rgb(var(--theme-primary-background-rgb) / 0.9700),rgb(var(--theme-panel-background-rgb) / 0.9600));
+  box-shadow: 0 14px 30px rgb(var(--theme-shadow-rgb) / 0.4500),0 0 20px rgb(var(--theme-accent-muted-rgb) / 0.1400);
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer.is-visible {
+  transform: none!important;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer .citadel-offer-prefix {
+  font-size: .58rem;
+  letter-spacing: var(--ui-letter-spacing-0-12em);
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer strong {
+  font-size: .84rem;
+  line-height: 1.3;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer #citadelExploreProject {
+  padding: 8px 9px;
+  width: 100%;
+  font-size: .77rem;
+}
+@media(max-width:700px) {
+  .citadel-maproom .citadel-webgl-scene .citadel-map-offer {
+    bottom: auto;
+    top: 0;
+    left: 0;
+    width: 164px;
+    max-width: calc(100% - 16px);
+    padding: 8px;
+    gap: 4px;
+  }
+}
+/* V140: compact click-only affordance aligned directly beneath the landmark name. */
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer {
+  width: 148px!important;
+  max-width: calc(100% - 16px)!important;
+  min-height: 0!important;
+  padding: 3px!important;
+  margin: 0!important;
+  gap: var(--ui-spacing-0)!important;
+  display: block!important;
+  border: 0!important;
+  border-radius: var(--ui-radius-7px)!important;
+  background: transparent!important;
+  box-shadow: var(--ui-shadow-none)!important;
+  backdrop-filter: none!important;
+  transform: none!important;
+  transition: opacity .16s ease,visibility .16s ease!important;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer #citadelExploreProject {
+  width: 100%!important;
+  padding: 8px 7px!important;
+  font: 700 .78rem/1.2 system-ui,sans-serif!important;
+  color: var(--theme-primary-text)!important;
+  border: 1px solid var(--theme-primary-accent)!important;
+  border-radius: var(--ui-radius-6px)!important;
+  background: linear-gradient(135deg,var(--theme-secondary-surface),var(--theme-panel-background))!important;
+  box-shadow: 0 6px 18px rgb(var(--theme-shadow-rgb) / 0.6000)!important;
+  white-space: nowrap;
+}
+@media(max-width:700px) {
+  .citadel-maproom .citadel-webgl-scene .citadel-map-offer {
+    width: 136px!important;
+    padding: 2px!important;
+  }
+}
+/* V141: reliable hit targets — floating name tags must remain clickable even
+   though they render outside their parent building marker. */
+.citadel-maproom .citadel-webgl-marker {
+  touch-action: manipulation!important;
+  cursor: pointer!important;
+}
+.citadel-maproom .citadel-webgl-marker .citadel-marker-name {
+  pointer-events: auto!important;
+  cursor: pointer!important;
+  min-height: 32px;
+  box-sizing: border-box;
+}
+.citadel-maproom .citadel-webgl-marker .citadel-marker-name * {
+  pointer-events: none!important;
+}
+.citadel-maproom .citadel-webgl-scene .citadel-map-offer.is-visible {
+  z-index: 999!important;
+  pointer-events: auto!important;
+}
+.citadel-maproom .citadel-webgl-scene #citadelExploreProject {
+  min-height: 46px!important;
+  display: block!important;
+  position: relative!important;
+  cursor: pointer!important;
+  touch-action: manipulation!important;
+  pointer-events: auto!important;
+  user-select: none;
+}
+.citadel-maproom .citadel-webgl-scene #citadelExploreProject:hover,
+.citadel-maproom .citadel-webgl-scene #citadelExploreProject:focus-visible {
+  border-color: var(--theme-metallic-highlight)!important;
+  background: linear-gradient(135deg,var(--theme-surface-bright),var(--theme-secondary-surface))!important;
+  outline: 2px solid var(--theme-metallic-highlight);
+  outline-offset: 2px;
+}
+/* V142 — real software gallery, responsive image containment and mobile framing. */
+.citadel-gallery-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(130deg,var(--theme-panel-background),var(--theme-primary-background));
+  min-height: 100%;
+}
+.citadel-gallery-imagebox {
+  height: clamp(250px,31vw,410px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: radial-gradient(ellipse at 50% 30%,var(--theme-steel-dark),var(--theme-primary-background) 68%);
+}
+.citadel-gallery-imagebox img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--ui-radius-5px);
+  box-shadow: 0 9px 25px rgb(var(--theme-shadow-rgb) / 0.6000);
+}
+.citadel-gallery-figure figcaption {
+  color: var(--theme-primary-text);
+  text-align: center;
+  font-size: .83rem;
+  line-height: var(--ui-line-height-1-45);
+  letter-spacing: .03em;
+  padding: 11px 14px;
+  border-top: 1px solid var(--theme-steel-mid);
+}
+.citadel-dossier-portrait .citadel-gallery-imagebox {
+  height: clamp(360px,41vw,530px);
+  padding: 18px 32px;
+}
+.citadel-dossier-portrait .citadel-gallery-imagebox img {
+  border: 2px solid var(--theme-accent-muted);
+  border-radius: 13px;
+}
+.citadel-gallery-dot {
+  min-width: 13px;
+  min-height: 13px;
+}
+@media(max-width:760px) {
+  .citadel-gallery-imagebox {
+    height: clamp(200px,57vw,390px);
+    padding: 8px;
+  }
+  .citadel-dossier-portrait .citadel-gallery-imagebox {
+    height: 480px;
+    max-height: 70vh;
+    padding: 14px;
+  }
+}
+/* V143 — accessible expanded screenshot viewer. */
+.citadel-gallery-imagebox {
+  position: relative;
+}
+.citadel-gallery-imagebox img {
+  cursor: zoom-in;
+}
+.citadel-gallery-expand {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  z-index: 2;
+  background: rgb(var(--theme-panel-background-rgb) / 0.9098);
+  border: 1px solid var(--theme-primary-accent);
+  color: var(--theme-primary-text);
+  border-radius: var(--ui-radius-7px);
+  padding: 8px 11px;
+  font: 600 .78rem system-ui,sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgb(var(--theme-shadow-rgb) / 0.6000);
+}
+.citadel-gallery-expand:hover,.citadel-gallery-expand:focus-visible {
+  background: var(--theme-surface-raised);
+  outline: 2px solid var(--theme-metallic-highlight);
+}
+body.citadel-lightbox-open {
+  overflow: hidden;
+}
+.citadel-lightbox[hidden] {
+  display: none!important;
+}
+.citadel-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgb(var(--theme-deep-shadow-rgb) / 0.9608);
+  display: flex;
+  flex-direction: column;
+  color: var(--theme-primary-text);
+  font-family: system-ui,sans-serif;
+}
+.citadel-lightbox-toolbar {
+  min-height: 63px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-spacing-14px);
+  padding: 10px clamp(10px,3vw,30px);
+  border-bottom: 1px solid var(--theme-antique-silver);
+  background: var(--theme-primary-background);
+}
+.citadel-lightbox-title {
+  font-size: clamp(.78rem,1.4vw,.98rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.citadel-lightbox-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-spacing-7px);
+  flex-shrink: 0;
+}
+.citadel-lightbox-tools button,.citadel-lightbox-bottom button {
+  background: var(--theme-secondary-surface);
+  color: var(--theme-primary-text);
+  border: 1px solid var(--theme-primary-silver);
+  border-radius: var(--ui-radius-6px);
+  min-width: 38px;
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.citadel-lightbox-tools button:hover,.citadel-lightbox-bottom button:hover,.citadel-lightbox button:focus-visible {
+  background: var(--theme-surface-bright);
+  outline: 2px solid var(--theme-metallic-highlight);
+}
+#citadelLightboxZoom {
+  font-size: .79rem;
+  min-width: 42px;
+  text-align: center;
+}
+.citadel-lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: block;
+  text-align: center;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+.citadel-lightbox-stage img {
+  display: block;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+  box-shadow: 0 12px 36px rgb(var(--theme-shadow-rgb) / 0.6000);
+}
+.citadel-lightbox-bottom {
+  min-height: 57px;
+  border-top: 1px solid var(--theme-antique-silver);
+  background: var(--theme-primary-background);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 8px;
+}
+#citadelLightboxCount {
+  color: var(--theme-primary-accent);
+  text-align: center;
+  font-size: var(--ui-font-size-0-78rem);
+}
+@media(max-width:640px) {
+  .citadel-lightbox-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+  }
+  .citadel-lightbox-title {
+    text-align: center;
+    width: 100%;
+  }
+  .citadel-lightbox-tools button {
+    min-height: 34px;
+    min-width: 34px;
+  }
+  .citadel-gallery-expand {
+    right: 8px;
+    bottom: 8px;
+  }
+}
+/* V144: prominent Citadel heading and reduced empty space above the terrain.
+   Shorter viewport keeps the 3D projection, markers, and hit targets in sync. */
+.citadel-maproom .citadel-warroom-intro--compact {
+  margin: 0 auto 4px!important;
+  padding-top: 8px;
+}
+.citadel-maproom .citadel-warroom-intro--compact .eyebrow {
+  display: block;
+  letter-spacing: .24em;
+  font-size: var(--ui-font-size-0-78rem);
+  color: var(--theme-primary-accent);
+}
+.citadel-maproom .citadel-warroom-intro--compact h1 {
+  font: 700 clamp(3.25rem,5.8vw,5.9rem)/1.03 Georgia,serif;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  color: var(--theme-primary-text);
+  text-shadow: 0 3px 20px var(--theme-deep-shadow),0 0 35px rgb(var(--theme-accent-muted-rgb) / 0.4000);
+  margin: 6px 0 6px;
+}
+.citadel-maproom .citadel-warroom-intro--compact p {
+  margin: 0;
+  color: var(--theme-primary-text);
+  font-size: clamp(.98rem,1.15vw,1.16rem);
+}
+.citadel-maproom .citadel-map-frame-constructed {
+  margin-top: 0!important;
+}
+.citadel-maproom .citadel-webgl-scene {
+  height: clamp(650px,66vw,960px)!important;
+  margin-top: 0!important;
+}
+@media(max-width:900px) {
+  .citadel-maproom .citadel-webgl-scene {
+    height: clamp(575px,85vw,730px)!important;
+  }
+}
+@media(max-width:680px) {
+  .citadel-maproom .citadel-warroom-intro--compact h1 {
+    font-size: clamp(2.65rem,10vw,4rem);
+  }
+  .citadel-maproom .citadel-warroom-intro--compact {
+    padding: 8px 12px 0;
+  }
+  .citadel-maproom .citadel-webgl-scene {
+    height: 620px!important;
+  }
+}
+/* V145 — rebalance the Citadel heading and lift the entire war table toward it. */
+.citadel-maproom .citadel-warroom-intro--compact {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0!important;
+  padding-top: 3px;
+}
+.citadel-maproom .citadel-warroom-intro--compact .eyebrow {
+  font-size: clamp(1.15rem,2.15vw,2rem);
+  font-weight: 700;
+  letter-spacing: var(--ui-letter-spacing-0-14em);
+  line-height: var(--ui-line-height-1-12);
+  color: var(--theme-primary-text);
+  text-shadow: 0 2px 15px var(--theme-deep-shadow);
+}
+.citadel-maproom .citadel-warroom-intro--compact h1 {
+  font-size: clamp(2.65rem,4.55vw,4.6rem);
+  margin: 3px 0 4px;
+  line-height: 1.05;
+}
+.citadel-maproom .citadel-warroom-intro--compact p {
+  font-size: clamp(.92rem,1.05vw,1.08rem);
+}
+.citadel-maproom .citadel-map-frame-constructed {
+  margin-top: -65px!important;
+}
+@media(max-width:900px) {
+  .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -45px!important;
+  }
+}
+@media(max-width:680px) {
+  .citadel-maproom .citadel-warroom-intro--compact .eyebrow {
+    font-size: clamp(1rem,5.2vw,1.4rem);
+  }
+  .citadel-maproom .citadel-warroom-intro--compact h1 {
+    font-size: clamp(2.15rem,8vw,3.2rem);
+  }
+  .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -22px!important;
+  }
+}

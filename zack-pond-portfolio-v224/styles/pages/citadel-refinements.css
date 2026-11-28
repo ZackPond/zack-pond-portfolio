@@ -1,0 +1,212 @@
+
+/* V165 — Do not show the previous illustrative Citadel map while WebGL initializes. */
+.realm-interior .citadel-webgl-scene .citadel-terrain-fallback {
+  display: none !important;
+}
+.realm-interior .citadel-webgl-scene:not(.is-rendering) .citadel-webgl-marker {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+.realm-interior .citadel-webgl-scene:not(.is-rendering):not(.is-unavailable)::before {
+  content: "Preparing interactive war table…";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  color: var(--theme-primary-accent);
+  letter-spacing: var(--ui-letter-spacing-0-12em);
+  font: 12px Georgia,serif;
+}
+.realm-interior .citadel-webgl-scene.is-rendering::before {
+  content: none;
+}
+/* V166: full-size draggable tabletop; no side arrows */
+.realm-interior .citadel-maproom #citadelTerrainCanvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.realm-interior .citadel-maproom #citadelTerrainCanvas:active {
+  cursor: grabbing;
+}
+.realm-interior .citadel-maproom .citadel-orbit-step {
+  display: none!important;
+}
+/* V167: larger war-table viewer with slightly reduced model framing. */
+@media(min-width:901px) {
+  .citadel-maproom .citadel-webgl-scene {
+    height: clamp(750px,77vw,1120px)!important;
+  }
+}
+@media(min-width:681px) and (max-width:900px) {
+  .citadel-maproom .citadel-webgl-scene {
+    height: clamp(660px,94vw,850px)!important;
+  }
+}
+@media(max-width:680px) {
+  .citadel-maproom .citadel-webgl-scene {
+    height: 680px!important;
+  }
+}
+/* V168 — Enlarge the WebGL VIEWPORT, not the physical 3D table.
+   Wider canvas gives the left/right terrain and tabletop base room at the
+   existing camera distance; taller canvas restores sky/top breathing room. */
+@media (min-width:901px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    padding-left: 8px!important;
+    padding-right: 8px!important;
+  }
+  .realm-interior .citadel-maproom .citadel-webgl-scene {
+    width: calc(100% + min(14vw,180px))!important;
+    margin-left: calc(-1 * min(7vw,90px))!important;
+    height: clamp(920px,94vw,1420px)!important;
+    overflow: visible!important;
+  }
+}
+@media (min-width:681px) and (max-width:900px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    padding-left: 8px!important;
+    padding-right: 8px!important;
+  }
+  .realm-interior .citadel-maproom .citadel-webgl-scene {
+    width: calc(100% + 36px)!important;
+    margin-left: -18px!important;
+    height: clamp(780px,112vw,1100px)!important;
+    overflow: visible!important;
+  }
+}
+@media (max-width:680px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    padding-left: 4px!important;
+    padding-right: 4px!important;
+  }
+  .realm-interior .citadel-maproom .citadel-webgl-scene {
+    width: 100%!important;
+    margin-left: 0!important;
+    height: clamp(720px,150vw,920px)!important;
+  }
+}
+/* V170: raise the viewer as a unit, without changing camera position or drag behavior. */
+@media(min-width:901px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -125px!important;
+  }
+}
+@media(min-width:681px) and (max-width:900px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -75px!important;
+  }
+}
+@media(max-width:680px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -34px!important;
+  }
+}
+/* V172: raise only the 3D table/viewer; keep Citadel headings stationary. */
+@media(min-width:901px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -181px!important;
+  }
+}
+@media(min-width:681px) and (max-width:900px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -111px!important;
+  }
+}
+@media(max-width:680px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -50px!important;
+  }
+}
+/* V173: deliberately dramatic upward-only shift for the 3D viewer; headings untouched. */
+@media(min-width:901px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -361px!important;
+  }
+}
+@media(min-width:681px) and (max-width:900px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -221px!important;
+  }
+}
+@media(max-width:680px) {
+  .realm-interior .citadel-maproom .citadel-map-frame-constructed {
+    margin-top: -100px!important;
+  }
+}
+/* V186: idle orbital gesture, purely visual and never intercepting the war table. */
+.citadel-webgl-scene .citadel-rotation-cue {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  left: 12%;
+  width: 76%;
+  bottom: 15%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--ui-spacing-0);
+  opacity: .92;
+  filter: drop-shadow(0 0 8px rgb(var(--theme-accent-muted-rgb) / 0.4667));
+  transition: opacity .4s ease,transform .4s ease;
+  animation: citadel-cue-breathe 2.9s ease-in-out infinite;
+}
+.citadel-rotation-cue svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.citadel-rotation-cue .citadel-cue-path {
+  fill: none;
+  stroke: url(#citadelCueStroke);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 13 12;
+  animation: citadel-cue-orbit 3.5s linear infinite;
+}
+.citadel-rotation-cue .citadel-cue-tip {
+  fill: none;
+  stroke: var(--theme-metallic-highlight);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.citadel-cue-caption {
+  margin-top: -22px;
+  color: var(--theme-primary-text);
+  font: 700 clamp(11px,1.15vw,17px)/1.3 Georgia,serif;
+  letter-spacing: .24em;
+  text-shadow: 0 2px 9px var(--theme-deep-shadow),0 0 14px var(--theme-accent-muted);
+}
+.citadel-webgl-scene.has-rotated .citadel-rotation-cue {
+  opacity: 0;
+  transform: translateY(9px);
+}
+@keyframes citadel-cue-orbit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes citadel-cue-breathe {
+  50% {
+    opacity: .58;
+  }
+}
+@media(max-width:680px) {
+  .citadel-webgl-scene .citadel-rotation-cue {
+    bottom: 22%;
+    left: 6%;
+    width: 88%;
+  }
+  .citadel-cue-caption {
+    margin-top: -12px;
+    letter-spacing: var(--ui-letter-spacing-0-12em);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .citadel-webgl-scene .citadel-rotation-cue,.citadel-rotation-cue .citadel-cue-path {
+    animation: none;
+  }
+}

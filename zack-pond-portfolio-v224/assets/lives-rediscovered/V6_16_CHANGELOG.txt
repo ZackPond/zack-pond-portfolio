@@ -1,0 +1,7 @@
+Lives Rediscovered V6.16 — Marauder's Map Education Redesign
+
+- Rebuilt the About page Education section as a theatrical parchment map scene.
+- Added four campus vignette illustrations (CCC, NAU, BYU-Idaho, Strathclyde), reusing the Strathclyde view for the three later milestones.
+- Added a map-like background with cartographic roads/contours and place labels.
+- Preserved the six milestones and animated ink footsteps, with slightly longer stride spacing for the larger map.
+- Left the rest of the website unchanged from V6.15.

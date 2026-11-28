@@ -1,0 +1,4 @@
+Lives Rediscovered V6.14 — Arizona Miners Header Mirror
+
+- Flipped the left-side Arizona miners header image horizontally so its left/right orientation is mirrored.
+- Preserved the rest of the Arizona Miners page and all other site changes from V6.13.

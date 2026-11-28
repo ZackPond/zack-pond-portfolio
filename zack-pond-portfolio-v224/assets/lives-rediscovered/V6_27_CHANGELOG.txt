@@ -1,0 +1,6 @@
+Lives Rediscovered V6.27 — Card Placement Into Campus Name Zones
+
+- Moved milestone cards into the areas previously occupied by the large campus-name banners.
+- Repositioned the final 2026 card to end below Barony Hall.
+- Replaced the map background with a lighter, less saturated parchment-ink version for a more hand-drawn feel.
+- Updated route waypoints and marker anchors to suit the new card placements.

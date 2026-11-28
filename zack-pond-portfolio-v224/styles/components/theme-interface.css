@@ -1,0 +1,33 @@
+/* V216 — shared interface finish; layout remains in existing stylesheets. */
+body {
+  color: var(--theme-primary-text);
+  background-color: var(--theme-primary-background);
+}
+.crisp-nav a {
+  background: var(--theme-button-gradient) !important;
+  border-color: var(--theme-primary-silver) !important;
+  color: var(--theme-primary-text) !important;
+}
+.crisp-nav a:hover,
+.crisp-nav a:focus-visible,
+.crisp-nav a[aria-current="page"] {
+  background: var(--theme-hover-gradient) !important;
+  border-color: var(--theme-hover-highlight) !important;
+  color: var(--theme-hover-highlight) !important;
+  box-shadow: var(--theme-subtle-glow) !important;
+}
+.arena-arrow,
+.workshop-fullscreen-button,
+.deo-page-button,
+.citadel-lightbox-tools button,
+.citadel-lightbox-bottom button {
+  background: var(--theme-button-gradient);
+  border-color: var(--theme-primary-silver);
+  color: var(--theme-primary-text);
+}
+.arena-arrow:hover,
+.workshop-fullscreen-button:hover,
+.deo-page-button:hover {
+  background: var(--theme-hover-gradient);
+  color: var(--theme-hover-highlight);
+}

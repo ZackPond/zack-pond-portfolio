@@ -1,0 +1,8 @@
+V224 asset audit
+Removed top-level PNG/SVG files without literal or identified dynamic references:
+assets/herald-hall.svg
+assets/herald-realm.svg
+assets/icon-home.svg
+assets/minigame.svg
+assets/official-panda-crest-original.png
+Retained project-ID illustrations and region icons used by dynamic path templates. Embedded Lives Rediscovered assets left intact as independent exhibit. Avatar replaced with exact supplied PNG. No browser verification performed.

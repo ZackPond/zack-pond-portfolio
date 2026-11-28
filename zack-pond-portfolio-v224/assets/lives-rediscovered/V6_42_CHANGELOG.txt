@@ -1,0 +1,1 @@
+V6.42 — Card highlights trigger as soon as the arriving footsteps reach the card-edge waypoint. Pauses are now 1.5 seconds at all six milestones. All other site assets and map/card positions remain from V6.41.

@@ -1,0 +1,15 @@
+Lives Rediscovered V6 — security-hardening notes
+
+Changes from the original V6 ZIP:
+- js/script.js: Render cart item names/details using text nodes and textContent,
+  rather than interpolating browser-stored values into innerHTML.
+- No changes to HTML, CSS, images, pricing, navigation, or star animations.
+
+Source review: No obvious payload downloader, encoded executable, eval(),
+remote JavaScript injection, or suspicious external URL found in source.
+This is not an antivirus scan and does not establish malware-free status.
+
+Microsoft Defender reported Trojan:Win32/MalUri.A!cl for the preceding ZIP.
+Do not bypass antivirus warnings to run this package. If it too is blocked,
+report the detection to Microsoft for review, and scan the system.
+The contact form still requires integration with a real mail service.

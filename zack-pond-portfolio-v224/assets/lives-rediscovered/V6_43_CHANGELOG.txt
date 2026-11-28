@@ -1,0 +1,1 @@
+V6.43 — Moved NAU milestone lower to reveal Walkup Skydome label; replaced fixed per-footstep delay with leg-duration pacing, accelerating the long NAU–BYU route; kept 1.5 s arrival pauses.

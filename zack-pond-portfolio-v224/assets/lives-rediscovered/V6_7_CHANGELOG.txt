@@ -1,0 +1,5 @@
+Lives Rediscovered V6.7 — Dress Shoe Footprints
+
+- Updated Education timeline footprints to resemble dress-shoe sole impressions.
+- Increased footprint size modestly for better legibility.
+- Preserved transparent timeline background, zigzag layout, wandering motion, and 2.5-second pauses.

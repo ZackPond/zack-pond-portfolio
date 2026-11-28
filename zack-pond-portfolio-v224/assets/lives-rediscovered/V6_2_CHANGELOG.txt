@@ -1,0 +1,10 @@
+Lives Rediscovered V6.2 — Education Timeline Refinements
+
+Changes from V6.1:
+- Converted About page Education timeline from vertical zig-zag to horizontal layout on desktop.
+- Expanded timeline to use the normal site content width/margins.
+- Added visible milestone markers along a central route.
+- Updated footstep animation so older steps fade, leaving the current position emphasized.
+- Preserved 2.5-second pause at each event before moving to the next.
+- Kept all education descriptions intact.
+- Responsive behavior retains a stacked mobile version.

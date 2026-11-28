@@ -1,0 +1,5 @@
+V6.8 — Institution Logos and Film-Inspired Footsteps
+- Added original school logos to all six education cards; Strathclyde logo repeats at its three degrees.
+- Footsteps changed to simpler two-part ink shoe silhouettes with separate heel and fore-sole.
+- Every print fades independently over 2.4s, including when animation pauses 2.5s at a milestone.
+- Transparent timeline, zigzag sequence, all text, other pages and star effects preserved.

@@ -1,0 +1,6 @@
+Lives Rediscovered V6.18 — Education map scenery corrected
+
+- Relocated all campus vignettes from inside degree cards to the illustrated map background.
+- Four school scenes now appear as faded, map-integrated landscape artwork.
+- Preserved six complete education entries, university logos, animated fading shoeprints, and 2.5-second arrival hover highlights.
+- No changes elsewhere on the site.

@@ -1,0 +1,256 @@
+
+/* V154 — The Architect: personal biography and two-identity portrait */
+.realm-interior .architect-layout {
+  width: min(100%,1160px);
+  margin: 0 auto 75px;
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(280px,.85fr);
+  gap: clamp(18px,3vw,32px);
+  align-items: start;
+}
+.realm-interior .architect-story,.realm-interior .architect-portrait-panel,.realm-interior .architect-social-panel {
+  border: 1px solid rgb(var(--theme-primary-accent-rgb) / 0.5400);
+  background: linear-gradient(155deg,rgb(var(--theme-primary-background-rgb) / 0.9400),rgb(var(--theme-primary-background-rgb) / 0.9300));
+  box-shadow: 0 18px 40px rgb(var(--theme-shadow-rgb) / 0.3333);
+  backdrop-filter: blur(7px);
+}
+.realm-interior .architect-story {
+  padding: clamp(23px,3vw,43px);
+}
+.realm-interior .architect-story h2 {
+  font: normal clamp(2rem,3vw,2.9rem) Georgia,serif;
+  color: var(--theme-primary-text);
+  margin: 10px 0 23px;
+}
+.realm-interior .architect-story h3 {
+  font: normal clamp(1.5rem,2vw,2rem) Georgia,serif;
+  color: var(--theme-primary-text);
+  margin: 35px 0 12px;
+}
+.realm-interior .architect-story p {
+  font-size: clamp(.95rem,1.1vw,1.07rem);
+  color: var(--theme-primary-text);
+  line-height: var(--ui-line-height-1-8);
+  margin: 0 0 17px;
+  max-width: 70ch;
+}
+.realm-interior .architect-story p strong {
+  color: var(--theme-primary-text);
+  font-weight: 650;
+}
+.realm-interior .architect-highlights {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--ui-spacing-10px);
+  margin: 26px 0 33px;
+}
+.realm-interior .architect-highlights>div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-spacing-7px);
+  padding: 16px 13px;
+  border: 1px solid rgb(var(--theme-primary-accent-rgb) / 0.3216);
+  background: rgb(var(--theme-panel-background-rgb) / 0.5412);
+}
+.realm-interior .architect-highlights small {
+  font-size: .66rem;
+  letter-spacing: var(--ui-letter-spacing-0-14em);
+  color: var(--theme-primary-accent);
+}
+.realm-interior .architect-highlights strong {
+  font-size: var(--ui-font-size-0-88rem);
+  color: var(--theme-primary-text);
+  line-height: var(--ui-line-height-1-45);
+}
+.realm-interior .architect-highlights span {
+  font-size: .77rem;
+  color: var(--theme-primary-text);
+  line-height: var(--ui-line-height-1-45);
+}
+.realm-interior .architect-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  position: sticky;
+  top: 100px;
+  min-width: 0;
+}
+.realm-interior .architect-portrait-panel {
+  padding: 12px;
+}
+.realm-interior .architect-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--theme-primary-background);
+  border: 1px solid rgb(var(--theme-accent-muted-rgb) / 0.5333);
+}
+.realm-interior .architect-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .38s ease;
+  display: block;
+}
+.realm-interior .architect-portrait-zack {
+  object-position: center 32%;
+  opacity: 1;
+}
+.realm-interior .architect-portrait-avatar {
+  object-position: center 25%;
+  opacity: 0;
+}
+.realm-interior .architect-portrait-frame[data-portrait=avatar] .architect-portrait-zack {
+  opacity: 0;
+}
+.realm-interior .architect-portrait-frame[data-portrait=avatar] .architect-portrait-avatar {
+  opacity: 1;
+}
+.realm-interior .architect-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 12px;
+  background: var(--theme-primary-background);
+  border: 1px solid rgb(var(--theme-primary-accent-rgb) / 0.4784);
+  border-radius: 100px;
+}
+.realm-interior .architect-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--theme-primary-text);
+  border-radius: 100px;
+  padding: 11px 8px;
+  cursor: pointer;
+  font: 600 .91rem Georgia,serif;
+  letter-spacing: var(--ui-letter-spacing-0-08em);
+  transition: background .2s,color .2s,box-shadow .2s;
+}
+.realm-interior .architect-toggle button.is-active {
+  background: linear-gradient(120deg,var(--theme-primary-silver),var(--theme-antique-silver));
+  color: var(--theme-primary-background);
+  box-shadow: inset 0 1px rgb(var(--theme-metallic-highlight-rgb) / 0.5333),0 0 14px rgb(var(--theme-antique-silver-rgb) / 0.2667);
+}
+.realm-interior .architect-toggle button:focus-visible,.realm-interior .architect-social-links a:focus-visible {
+  outline: 2px solid var(--theme-metallic-highlight);
+  outline-offset: 3px;
+}
+.realm-interior .architect-portrait-caption {
+  text-align: center;
+  font-size: .68rem;
+  letter-spacing: .21em;
+  color: var(--theme-primary-accent);
+  margin: 12px 0 1px;
+}
+.realm-interior .architect-social-panel {
+  padding: 22px 15px 18px;
+  text-align: center;
+}
+.realm-interior .architect-social-links {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--ui-spacing-8px);
+  margin: 17px 0 12px;
+}
+.realm-interior .architect-social-links a {
+  text-decoration: none;
+  color: var(--theme-primary-text);
+  background: var(--theme-panel-background);
+  border: 1px solid rgb(var(--theme-primary-silver-rgb) / 0.5020);
+  padding: 13px 5px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-spacing-7px);
+  min-width: 0;
+  transition: background .18s,border-color .18s,transform .18s;
+}
+.realm-interior .architect-social-links a:hover {
+  background: var(--theme-surface-raised);
+  border-color: var(--theme-primary-silver);
+  transform: translateY(-2px);
+}
+.realm-interior .architect-social-symbol {
+  color: var(--theme-secondary-text);
+  font-size: 1.4rem;
+  font-weight: bold;
+  height: 27px;
+  line-height: 27px;
+}
+.realm-interior .architect-social-links a span:last-child {
+  font-size: var(--ui-font-size-0-8rem);
+}
+.realm-interior .architect-social-note {
+  font-size: var(--ui-font-size-0-8rem);
+  color: var(--theme-primary-text);
+  line-height: var(--ui-line-height-1-6);
+  margin: 8px 8px 0;
+}
+.realm-interior .architect-story .profile-actions {
+  margin-top: 26px;
+}
+@media(max-width:900px) {
+  .realm-interior .architect-layout {
+    grid-template-columns: 1fr;
+  }
+  .realm-interior .architect-identity {
+    position: static;
+    width: min(100%,480px);
+    margin: 0 auto;
+  }
+  .realm-interior .architect-story {
+    order: 1;
+  }
+  .realm-interior .architect-identity {
+    order: 2;
+  }
+}
+@media(max-width:560px) {
+  .realm-interior .architect-highlights {
+    grid-template-columns: 1fr;
+  }
+  .realm-interior .architect-story {
+    padding: 24px 20px;
+  }
+  .realm-interior .architect-portrait-frame {
+    aspect-ratio: 4/5;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .realm-interior .architect-portrait,.realm-interior .architect-social-links a,.realm-interior .architect-toggle button {
+    transition: none;
+  }
+}
+/* V155: The Architect uses restrained silver details instead of gold. */
+.realm-interior .architect-story .architect-value {
+  font-weight: var(--ui-font-weight-400);
+  color: inherit;
+}
+.realm-interior .architect-highlights .architect-value {
+  font-size: var(--ui-font-size-0-88rem);
+  color: var(--theme-primary-text);
+  line-height: var(--ui-line-height-1-45);
+}
+.realm-interior .architect-toggle button.is-active {
+  background: linear-gradient(120deg,var(--theme-highlight-white),var(--theme-primary-silver));
+  color: var(--theme-primary-background);
+  box-shadow: inset 0 1px rgb(var(--theme-metallic-highlight-rgb) / 0.6000),0 0 14px rgb(var(--theme-primary-accent-rgb) / 0.3333);
+}
+.realm-interior .architect-toggle button:focus-visible,.realm-interior .architect-social-links a:focus-visible {
+  outline-color: var(--theme-metallic-highlight);
+}
+.realm-interior .architect-social-links a:hover {
+  border-color: var(--theme-metallic-highlight);
+}
+.realm-interior .architect-social-symbol {
+  color: var(--theme-primary-text);
+  font-weight: var(--ui-font-weight-400);
+}
+.realm-interior .architect-story .profile-actions .cta {
+  border-color: var(--theme-metallic-highlight);
+}
